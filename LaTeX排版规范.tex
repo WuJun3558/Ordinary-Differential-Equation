@@ -1,0 +1,1234 @@
+% !TEX program = xelatex
+% ============================================================
+%  通用 LaTeX 排版规范｜最后修改：2025-11-30
+%  说明：本文件既是排版规范正文，也是规范自身的示范文档。
+% ============================================================
+\documentclass[UTF8,a4paper,10pt]{ctexbook}
+\usepackage{allpage}
+
+% ---------- 通用版式参数、章节标题、题注与代码样式均由模板 allpage.sty 提供 ----------
+
+% ---------- 本文档自定义环境：规定、示例（其余环境均由模板提供）----------
+\newcounter{guicon}[chapter]
+\renewcommand{\theguicon}{\thechapter.\arabic{guicon}}
+\newenvironment{gui}[1][]{\par\smallskip\refstepcounter{guicon}\noindent
+  \textbf{\textcolor{myblue1}{【规定\theguicon】}}#1\quad\ignorespaces}{\par}
+
+\newcounter{democ}[section]
+\renewcommand{\thedemoc}{\thesection.\arabic{democ}}
+\newenvironment{demo}[1][]{\par\smallskip\refstepcounter{democ}\noindent
+  \textbf{\textcolor{mygreen}{【示例\thedemoc】}}#1\quad\ignorespaces}{\par}
+
+% ---------- PDF 元数据（链接颜色由模板提供）----------
+\hypersetup{
+  bookmarksnumbered = true,
+  pdftitle     = {通用 LaTeX 排版规范},
+  pdfauthor    = {项目文档组},
+  pdfsubject   = {LaTeX 排版标准},
+  pdfkeywords  = {LaTeX, 排版规范, 技术文档, 交叉引用}
+}
+
+% ---------- 标题页信息 ----------
+\title{通用 \LaTeX{} 排版规范}
+\author{吴俊}
+\date{\today}
+
+\begin{document}
+
+% ============================================================
+% 标题页
+% ============================================================
+\frontmatter
+\maketitle
+
+本规范规定使用本项目 \LaTeX{} 模板撰写技术文档、项目资料、技术报告、学位论文与课程讲义时必须遵守的排版要求，是模板使用的统一依据。规范中的全部参数均针对 A4 纸张、XeLaTeX 引擎与 TeX Live 2024 环境给出，示例代码可直接放入导言区使用。\LaTeX{} 的基本语法与编译机制参见文献 \cite{lamport1994}，本文不再重复。
+
+规范条款分为强制与推荐两类：以【规定】标号给出，编号中的第一个数字表示所在章。“必须”“不得”为强制条款，违反即判定排版不合格；“应当”“不应”为推荐条款，偏离时须在编制说明中记录理由。全文所有章节、公式、图表、代码与定理类对象均由 \LaTeX{} 自动编号，正文引用一律使用标签，不得手写编号。
+
+% ============================================================
+% 目录
+% ============================================================
+\newpage
+\begin{multicols}{2}
+\small
+\tableofcontents
+\end{multicols}
+\mainmatter
+
+% ============================================================
+\chapter{总则}
+
+以下规定本规范的适用范围、条款用语的含义以及源码与工程文件的组织方式，是后续各节的共同前提。
+
+\section{目的与适用范围}
+
+本规范的目的是统一文档的版式与写作方式，使不同作者产出的文档在结构、字体、编号与引用上保持一致，并保证源码能够重复编译为符合专业排版标准的 PDF。
+
+\begin{gui}
+本规范适用于以本项目模板撰写的技术文档、项目资料、技术报告、学位论文与课程讲义；不适用于幻灯片、网页、海报等版式差异较大的文档。
+\end{gui}
+
+\begin{gui}
+文档交付物必须包含 \texttt{.tex} 源码、所依赖的 \texttt{.sty} 模板文件、图片源文件与编译生成的 PDF，四者内容必须一致。
+\end{gui}
+
+\begin{gui}
+含中文的文档必须使用 XeLaTeX 编译；不得使用 pdfLaTeX 编译含中文的文档，不得以 Word 转 PDF 的结果代替编译产物。
+\end{gui}
+
+\begin{gui}
+文档中的所有版式参数以本规范为准。模板默认值与本规范冲突时，必须在导言区显式覆盖模板设置，不得在正文中逐处修补。
+\end{gui}
+
+\section{规范性用语}
+
+\begin{gui}
+本规范使用“必须”“不得”“应当”“不应”“宜”“可以”六类用语，其效力见表 \ref{tab:terms}。
+\end{gui}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{规范性用语及其效力}\label{tab:terms}
+  \begin{tabularx}{\textwidth}{@{}p{2.2cm}p{3.4cm}X@{}}
+    \toprule
+    用语 & 效力 & 含义与处理方式 \\
+    \midrule
+    必须 & 强制 & 无条件执行，不得以任何理由偏离 \\
+    不得 & 强制 & 无条件禁止，出现即判定不合格 \\
+    应当 & 推荐 & 正常情况下执行；偏离须记录理由 \\
+    不应 & 推荐 & 正常情况下避免；偏离须记录理由 \\
+    宜 & 一般推荐 & 条件允许时执行，不作强制要求 \\
+    可以 & 可选 & 允许执行，也可采用其他合规做法 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{gui}
+使用“应当”“不应”的条款因特殊原因不能执行时，必须在文档末尾的编制说明中记录原因与替代方案；使用“必须”“不得”的条款不得偏离。
+\end{gui}
+
+\section{源码与编译纪律}
+
+\begin{gui}
+源文件必须使用 UTF-8 编码。命令、环境、参数、标签与文件名必须使用英文半角字符，仅正文的中文内容使用全角标点。
+\end{gui}
+
+\begin{gui}
+任何一次提交前，主控文件必须能够无错误编译。不得将未经验证的代码留在主控文件中；调试代码必须在独立文件中完成后再并入。
+\end{gui}
+
+\begin{gui}
+每个 \texttt{.tex} 文件首行必须以注释注明文件用途与最后修改日期，格式为“\% 用途｜最后修改：YYYY-MM-DD”。
+\end{gui}
+
+\begin{gui}
+主控文件只保留导言区设置、文档骨架与 \verb|\include| 命令，不得写入具体正文；正文内容一律写入章文件。
+\end{gui}
+
+\begin{gui}
+中间文件（\texttt{.aux}、\texttt{.log}、\texttt{.out}、\texttt{.toc}、\texttt{.synctex.gz}）不得提交至版本库，交付前必须清理。
+\end{gui}
+
+\section{工程文件组织}
+
+\begin{gui}
+章文件置于项目根目录，命名格式为“章序号. 章标题.tex”，并与 \verb|\include| 的参数逐字一致；文件名不得包含斜杠、冒号等路径字符。
+\end{gui}
+
+\begin{gui}
+图片统一存放于 \texttt{pic/} 目录，文件名采用“fig-章号-序号-语义.扩展名”格式，例如 \texttt{fig-2-1-\allowbreak phase.pdf}。文件名不得使用中文、空格与版本字样。
+\end{gui}
+
+\begin{gui}
+\texttt{pic/} 目录只存放图片源文件与最终插入文件；草稿图、截图与临时文件不得混入。
+\end{gui}
+
+推荐的文件组织方式见代码 \ref{lst:tree}。
+
+\begin{lstlisting}[caption={推荐的项目文件组织},label={lst:tree},language={}]
+project/
+|-- thesis.tex
+|-- allpage.sty
+|-- pic/
+|   |-- fig-2-1-phase.pdf
+|   `-- fig-3-2-error.png
+|-- 1. 绪论.tex
+|-- 2. 研究方法.tex
+`-- thesis.pdf
+\end{lstlisting}
+
+% ============================================================
+\chapter{文档整体结构与章节层级}
+
+文档结构决定读者的阅读路径。以下规定文档骨架、章节层级、标题撰写方式与定理类环境的使用方法。
+
+\section{文档骨架}
+
+\begin{gui}
+本文档体系一律使用 \texttt{ctexbook} 文档类，并按“前置部分—正文—附录”三段组织。
+\end{gui}
+
+\begin{gui}
+前置部分依次为标题页与目录，使用 \verb|\frontmatter|，页码为小写罗马数字；正文使用 \verb|\mainmatter|，页码从 1 开始；附录使用 \verb|\appendix|，标题编号改为大写字母。
+\end{gui}
+
+\begin{gui}
+文档骨架必须与代码 \ref{lst:skeleton} 一致，各部分顺序不得调换；参考文献置于正文之后、附录之前。
+\end{gui}
+
+\begin{lstlisting}[float=htbp,caption={标准的文档骨架},label={lst:skeleton},language={[LaTeX]TeX}]
+\documentclass{ctexbook}
+\usepackage{allpage}
+\begin{document}
+\frontmatter
+\maketitle
+\tableofcontents
+\mainmatter
+\include{1. 绪论}
+\include{2. 研究方法}
+\appendix
+\include{A. 补充证明}
+\end{document}
+\end{lstlisting}
+
+\section{章节层级与文件划分}
+
+\begin{gui}
+层级自高到低为 chapter、section、subsection、subsubsection，最多使用四级。编号深度设为 2，即编号到 subsection，subsubsection 不编号且不进入目录。\LaTeX{} 文档类的层级与宏包说明见文献 \cite{ctex}。
+\end{gui}
+
+\begin{gui}
+不得跳级使用层级，即 chapter 下不得直接出现 subsubsection；不得用加粗段落、自定义字号或编号列表冒充章节标题。
+\end{gui}
+
+\begin{gui}
+每章第一段为不编号导语，说明本章目标与结构，长度不超过 150 字。导语不得包含公式、图表与文献引用。
+\end{gui}
+
+\begin{gui}
+节与小节的划分以内容逻辑为准。任一节必须有实质内容，不得只有标题，也不得只写一句话。
+\end{gui}
+
+\begin{gui}
+一章一文件。章文件只包含本章的 \verb|\chapter| 及以下内容，不得重复定义宏包、页面参数与自定义命令。
+\end{gui}
+
+\section{标题撰写}
+
+\begin{gui}
+标题使用名词性短语，不加句号、问号、感叹号与括号注释；长度不超过 20 个汉字。
+\end{gui}
+
+\begin{gui}
+同级标题的语法结构必须一致，全文使用同一种命名风格，例如统一采用名词结构或统一采用动宾结构。
+\end{gui}
+
+\begin{gui}
+标题中不得出现数学公式、脚注、文献引用与强制换行；英文缩写首次出现时，应在正文中给出中英文全称。
+\end{gui}
+
+\begin{gui}
+不得使用“其他”“杂项”“待定”“附录内容”等无信息量的标题。标题应能脱离正文独立表达该节主题。
+\end{gui}
+
+\section{定理类环境}
+
+模板提供的定理类环境及其颜色语义见表 \ref{tab:envs}。
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{定理类环境一览}\label{tab:envs}
+  \begin{tabularx}{\textwidth}{@{}p{2.4cm}p{2.4cm}p{2.0cm}X@{}}
+    \toprule
+    环境名 & 中文名称 & 标签颜色 & 用途 \\
+    \midrule
+    \texttt{deff} & 定义 & 红色 & 概念与术语的界定 \\
+    \texttt{thm}  & 定理 & 蓝色 & 主要结论 \\
+    \texttt{prop} & 命题 & 蓝色 & 辅助性结论 \\
+    \texttt{cor}  & 推论 & 蓝色 & 由定理直接导出的结论 \\
+    \texttt{lem}  & 引理 & 橙色 & 为证明服务的预备结论 \\
+    \texttt{eg}   & 例   & 绿色 & 说明性实例 \\
+    \texttt{exam} & 练习 & 绿色 & 供读者练习的问题 \\
+    \texttt{rmk}  & 注   & 黄色 & 补充说明，不编号 \\
+    \texttt{pf1}  & 证明 & 蓝绿色 & 以“证明：”开头并自动给出证毕符号 \\
+    \texttt{pf2}  & 解   & 蓝绿色 & 以“解：”开头并自动给出证毕符号 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{gui}
+定义、定理、命题、推论、引理、例与练习必须使用表 \ref{tab:envs} 规定的环境，不得用加粗文字或普通段落手工模拟。
+\end{gui}
+
+\begin{gui}
+环境名必须与表 \ref{tab:envs} 完全一致。注意定义的环境名是 \texttt{deff}，不是 \texttt{def}；证明与解分别使用 \texttt{pf1} 与 \texttt{pf2}。
+\end{gui}
+
+\begin{gui}
+可选名称写在环境名后的方括号内，显示时以英文小括号包裹，例如“[(Lipschitz 连续)]”。无名称时不得保留空方括号。
+\end{gui}
+
+\begin{gui}
+定理类环境的编号由所在章号、节号与本节序号构成，形如“定理 1.2.1”，全部由 \LaTeX{} 自动生成，不得手工编号。
+\end{gui}
+
+\begin{gui}
+证明与解必须使用对应的环境，由环境自动给出起始标记与证毕符号，不得省略结束符号。证明中引用的每个编号必须已在正文中定义。
+\end{gui}
+
+下面的示例同时说明环境的显示效果与编号方式。
+
+\begin{deff}[(Lipschitz 连续)]\label{def:lipschitz}
+设 $G\subset\R\times\R^{n}$ 为开集，$\bm{f}:G\to\R^{n}$。若存在常数 $L>0$，使得对任意 $(t,\bm{x}),(t,\bm{y})\in G$ 有
+\[
+  \|\bm{f}(t,\bm{x})-\bm{f}(t,\bm{y})\|\le L\|\bm{x}-\bm{y}\|,
+\]
+则称 $\bm{f}$ 在 $G$ 上关于 $\bm{x}$ 满足 Lipschitz 条件，$L$ 称为 Lipschitz 常数。
+\end{deff}
+
+\begin{thm}[(压缩映射原理)]\label{thm:contraction}
+设 $(X,\rho)$ 为完备度量空间，$T:X\to X$ 满足：存在 $q\in(0,1)$，使得对任意 $x,y\in X$ 有 $\rho(Tx,Ty)\le q\,\rho(x,y)$。则 $T$ 在 $X$ 中存在唯一不动点。
+\end{thm}
+
+\begin{pf1}
+任取 $x_{0}\in X$，令 $x_{k+1}=Tx_{k}$。由压缩条件与三角不等式可得
+\[
+  \rho(x_{k+1},x_{k})\le q^{k}\rho(x_{1},x_{0}),
+  \qquad
+  \rho(x_{m},x_{n})\le\frac{q^{n}}{1-q}\rho(x_{1},x_{0})\quad(m>n),
+\]
+故 $\{x_{k}\}$ 为 Cauchy 列。由完备性，存在 $x^{*}\in X$ 使 $x_{k}\to x^{*}$；再由 $T$ 的连续性得 $Tx^{*}=x^{*}$。若另有不动点 $y^{*}$，则 $\rho(x^{*},y^{*})=\rho(Tx^{*},Ty^{*})\le q\,\rho(x^{*},y^{*})$，故 $x^{*}=y^{*}$。
+\end{pf1}
+
+\begin{rmk}
+示例中定义 \ref{def:lipschitz} 与定理 \ref{thm:contraction} 的编号均包含节号，可在全文中唯一检索；这正是定理类环境必须自动编号的原因。
+\end{rmk}
+
+% ============================================================
+\chapter{页面与文字格式}
+
+页面参数决定版心大小与阅读舒适度。以下数值为强制值，不得因个人偏好改动。
+
+\section{纸张与页边距}
+
+\begin{gui}
+纸张固定为 A4（210 mm$\times$297 mm），不得使用 Letter 或自定义尺寸。
+\end{gui}
+
+\begin{gui}
+页边距固定为左 2.5 cm、右 2.0 cm、上 1.5 cm、下 2.0 cm，页眉页脚计入边距（\texttt{includehead}、\texttt{includefoot}），设置见代码 \ref{lst:layout}。左侧 2.5 cm 为装订边，双面排版时不得左右对调。
+\end{gui}
+
+\begin{gui}
+版心宽度为 $21-2.5-2.0=16.5$ cm。任何内容不得越出版心；超宽时须调整内容宽度，不得缩小页边距或整体缩小字号。
+\end{gui}
+
+页面参数的含义如图 \ref{fig:layout} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=0.30, every node/.style={font=\scriptsize}]
+    % 页面
+    \draw[thick] (0,0) rectangle (21,29.7);
+    % 版心（含页眉页脚）
+    \draw[dashed, myblue1, thick] (2.5,2) rectangle (19,28.2);
+    % 左右边距
+    \draw[<->] (0,-1.3) -- (2.5,-1.3) node[midway,below] {2.5};
+    \draw[<->] (19,-1.3) -- (21,-1.3) node[midway,below] {2.0};
+    % 上下边距
+    \draw[<->] (21.9,0) -- (21.9,2) node[midway,right] {2.0};
+    \draw[<->] (21.9,28.2) -- (21.9,29.7) node[midway,right] {1.5};
+    % 总尺寸
+    \draw[<->] (0,30.8) -- (21,30.8) node[midway,above] {210 mm};
+    \draw[<->] (-1.3,0) -- (-1.3,29.7) node[midway,left,rotate=90] {297 mm};
+    % 版心标注
+    \node[myblue1] at (10.75,16.2) {版心（含页眉页脚）};
+    \node at (10.75,13.6) {宽 $16.5$ cm};
+  \end{tikzpicture}
+  \caption{A4 版面与页边距设置（单位：cm）}\label{fig:layout}
+\end{figure}
+
+\begin{gui}
+不得使用 \verb|\vspace|、\verb|\hspace|、\verb|\newpage| 手工调整版面。确需分页时使用 \verb|\clearpage|，且仅限章末或附录之前。
+\end{gui}
+
+\begin{gui}
+页面参数只能在导言区通过 \texttt{geometry} 统一设置，不得在正文中再次调用 \verb|\geometry| 或 \verb|\newgeometry|。
+\end{gui}
+
+\begin{lstlisting}[float=htbp,caption={页面与正文参数的标准设置},label={lst:layout},language={[LaTeX]TeX}]
+\usepackage[a4paper,left=2.5cm,right=2.0cm,
+            top=1.5cm,bottom=2.0cm,
+            includehead,includefoot]{geometry}
+\linespread{1.3}
+\setlength{\parindent}{2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\end{lstlisting}
+
+\section{字体与字号}
+
+\begin{gui}
+中文正文使用宋体，标题使用黑体，强调可以使用楷体；西文与数字使用模板默认的 Latin Modern Roman。全文只允许一套中文字体与一套西文字体，不得在同一文档中混用宋体与仿宋、Times 与其他西文字体。
+\end{gui}
+
+\begin{gui}
+字号按表 \ref{tab:sizes} 执行。不得使用 \verb|\tiny|、\verb|\scriptsize| 等命令改变正文的语义层级；正文一律为五号。
+\end{gui}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{各类元素的字号与字体}\label{tab:sizes}
+  \begin{tabularx}{\textwidth}{@{}p{3.4cm}p{2.5cm}p{2.0cm}p{2.0cm}X@{}}
+    \toprule
+    文档元素 & 字号 & 字体 & 对齐 & 说明 \\
+    \midrule
+    章标题 & 二号（22 pt） & 黑体 & 居中 & 每章另起页 \\
+    一级节标题 & 小三（15 pt） & 黑体 & 居中 & 编号与标题间空 1 em \\
+    二级节标题 & 小四（12 pt） & 黑体 & 左对齐 & 编号与标题间空 0.5 em \\
+    正文 & 五号（10.5 pt） & 宋体 & 两端对齐 & 首行缩进 2 字符 \\
+    图表标题 & 小五（9 pt） & 宋体 & 居中 & 图题在下、表题在上 \\
+    表格内容 & 小五（9 pt） & 宋体 & 按列对齐 & 内容较多时同号 \\
+    脚注 & 小五（9 pt） & 宋体 & 两端对齐 & 每页重新编号 \\
+    页眉页脚 & 小五（9 pt） & 宋体 & 两侧/居中 & 页码居中 \\
+    代码 & 五号（10.5 pt） & 等宽 & 左对齐 & 单行不超过 80 字符 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{gui}
+强调使用 \verb|\textbf| 或 \verb|\emph|，不得通过改变字号、颜色或加下划线表示强调；中文不使用斜体。
+\end{gui}
+
+\begin{gui}
+颜色仅用于定理类环境标签、代码高亮与超链接，正文文字不得着色。打印稿中的链接颜色必须可辨认，不得仅依靠颜色区分链接与正文。
+\end{gui}
+
+\begin{gui}
+字号与字体的对应关系必须在导言区集中定义，正文不得逐处使用 \verb|\heiti|、\verb|\kaishu| 等字体命令。
+\end{gui}
+
+\section{行距、段距与缩进}
+
+\begin{gui}
+正文行距为 1.3 倍，由 \verb|\linespread{1.3}| 设置，基线间距约为 16.4 pt。脚注、表格与代码可以采用单倍行距。
+\end{gui}
+
+\begin{gui}
+段间距为 0，段落以首行缩进 2 字符区分，由模板自动实现。不得用空格、\verb|\hspace| 或 \verb|\quad| 手工缩进。
+\end{gui}
+
+\begin{gui}
+每段只表达一个主题，长度不超过 15 行；超过时应按逻辑拆分为多段，不得用单段承载整节内容。
+\end{gui}
+
+\begin{gui}
+换行由排版引擎自动完成。不得使用 \verb|\\|、\verb|\newline| 或 \verb|\linebreak| 调整正文断行；诗歌、代码等特殊内容除外。
+\end{gui}
+
+\begin{gui}
+必须开启孤行寡行控制，将 \verb|\widowpenalty| 与 \verb|\clubpenalty| 均设为 10000，避免段落首行或末行单独出现在页首或页尾。
+\end{gui}
+
+\section{页眉页脚}
+
+\begin{gui}
+采用双面排版：页眉外侧为当前节标题，内侧为章标题，页码居中置于页脚；每章首页只显示页码，不显示页眉。
+\end{gui}
+
+\begin{gui}
+页眉页脚字号为小五，页眉下划线宽度为 0.4 pt。不得添加装饰图形、日期、作者姓名或与导航无关的文字。
+\end{gui}
+
+\begin{gui}
+页码自正文第 1 页起连续编号，前置部分使用小写罗马数字。不得跳页、重页或手工设置页码。
+\end{gui}
+
+\section{标点与中英混排}
+
+\begin{gui}
+中文正文使用全角标点（，。；：！？（）《》“”）；数学公式、代码、文件名、URL 与标签内使用半角符号。不得中英标点混用。
+\end{gui}
+
+\begin{gui}
+中英文之间、中文与数字之间不手工插入空格，由 xeCJK 自动处理。数值与单位之间留一个半角空格，如 10.5 pt、2.5 cm；百分号紧贴数值，如 95\%。
+\end{gui}
+
+\begin{gui}
+英文缩写首次出现时给出中文全称，格式为“中文全称（缩写）”，此后统一使用缩写。同一缩写不得表示两个不同概念。
+\end{gui}
+
+\begin{gui}
+破折号使用“——”，连接号使用“-”，数值范围使用“～”，如 5～10 页。不得用连续短横线或波浪线代替其他符号。
+\end{gui}
+
+\begin{gui}
+西文单词与 URL 不得手工断行。URL 必须使用 \verb|\url| 命令排版，长链接由引擎自动折行。
+\end{gui}
+
+% ============================================================
+\chapter{数学公式}
+
+公式是技术文档的核心内容。以下规定公式的类型、编号、符号与标点，同时适用于行内公式与行间公式。
+
+\section{公式类型与使用场合}
+
+\begin{gui}
+行内公式使用 \verb|$...$|；不编号的行间公式使用 \verb|\[...\]|；需要编号或被引用的行间公式使用 \texttt{equation} 环境。禁止使用 \verb|$$...$$|。
+\end{gui}
+
+\begin{gui}
+仅当公式在正文中被引用、或在后续推导中被指称时才编号。过渡性推导与纯展示性公式不编号；编号公式必须在正文中至少被引用一次。
+\end{gui}
+
+\begin{gui}
+行内公式不得包含分式、求和、积分等高大结构。此类内容必须改为行间公式，以免破坏行距。
+\end{gui}
+
+初值问题按编号公式排版，公式末尾补句号：
+
+\begin{equation}\label{equ:ivp}
+  \frac{\dd\bm{x}}{\dd t}=\bm{f}(t,\bm{x}),
+  \qquad \bm{x}(t_{0})=\bm{x}^{0}.
+\end{equation}
+
+其中 $\bm{x}\in\R^{n}$，$\bm{f}:\R\times\R^{n}\to\R^{n}$。式 \eqref{equ:ivp} 的编号由 \LaTeX{} 自动生成，正文引用使用 \verb|\eqref|，显示为圆括号。
+
+\section{编号与多行公式}
+
+\begin{gui}
+公式按章编号，格式为“（章号.序号）”。编号由模板 \verb|\numberwithin{equation}{chapter}| 自动生成，不得手工输入。
+\end{gui}
+
+\begin{gui}
+多行公式需要整体编号时，使用 \texttt{equation} 嵌套 \texttt{aligned} 或 \texttt{split}；需要逐行编号时使用 \texttt{align}，且对齐符号 \texttt{\&} 只能放在等号或关系符处。
+\end{gui}
+
+\begin{gui}
+禁止使用 \texttt{eqnarray} 环境；禁止使用 \verb|\tag| 手工修改编号。公式断行优先在关系符（$=$、$\le$、$\to$）或运算符（$+$、$-$）处进行，续行由环境自动对齐。
+\end{gui}
+
+多行公式整体编号的示例如下，由式 \eqref{equ:norm} 可见一组推导只占用一个编号：
+
+\begin{demo}[多行公式的统一编号]
+\begin{equation}\label{equ:norm}
+\begin{aligned}
+  \|Tx-Ty\|
+  &= \left\|\int_{t_{0}}^{t}\bigl[f(\tau,x(\tau))-f(\tau,y(\tau))\bigr]\dd\tau\right\| \\
+  &\le L\,|t-t_{0}|\,\|x-y\|
+  \le Lh^{*}\|x-y\|.
+\end{aligned}
+\end{equation}
+\end{demo}
+
+\section{符号与算子}
+
+\begin{gui}
+数学变量使用斜体，函数名与算子使用正体。微分符号使用模板命令 \verb|\dd|，不得直接写斜体 $d$。
+\end{gui}
+
+\begin{gui}
+向量与矩阵使用 \verb|\bm| 加粗，如 $\bm{x}$、$\bm{A}$；集合使用 \verb|\mathbb| 或模板命令 \verb|\R|、\verb|\N|。
+\end{gui}
+
+\begin{gui}
+模板已定义的简化命令（\verb|\N|、\verb|\R|、\verb|\dd|、\verb|\p|、\verb|\diam|、\verb|\Dom|、\verb|\Rg|、\verb|\graph| 等）必须优先使用。新增简化命令必须登记于附录 \ref{app:commands} 并在团队内通告，不得使用未登记的简写。
+\end{gui}
+
+\begin{gui}
+自定义算子必须使用 \verb|\DeclareMathOperator| 定义，名称部分以正体输出；不得在公式中直接书写多字母正体名称。
+\end{gui}
+
+\begin{gui}
+空集统一使用 \verb|\emptyset|，不得与 \verb|\varnothing| 混用。公式中的单位使用正体并留一个半角空格，如 $v=3\ \mathrm{m/s}$。
+\end{gui}
+
+\section{公式标点与断行}
+
+\begin{gui}
+行间公式是句子的组成部分，公式结束必须按语义补标点：句中用逗号，句末用句号，不得空缺。分段函数、方程组与多行推导的最后一行同样必须带标点。
+\end{gui}
+
+\begin{gui}
+引出公式的文字以冒号或逗号结尾；公式之后接续文字时，应使用连接词保持句子完整，不得出现无主语的残句。
+\end{gui}
+
+\begin{gui}
+公式应尽量与引出它的段落位于同一页。确需跨页时由 \verb|\allowdisplaybreaks| 自动处理，不得手工插入分页命令。
+\end{gui}
+
+\begin{gui}
+公式与编号之间的间距由 \texttt{amsmath} 自动控制，不得使用 \verb|\hspace| 调整编号位置，也不得在公式末尾添加空白以对齐编号。
+\end{gui}
+
+分段函数必须使用 \texttt{cases} 环境，且整个公式作为一个句子补标点，例如
+\[
+  |x|=
+  \begin{cases}
+    x, & x\ge 0,\\
+    -x, & x<0.
+  \end{cases}
+\]
+
+\section{禁止事项}
+
+以下做法在全部文档中禁止使用：
+
+\begin{itemize}[leftmargin=2.5em,itemsep=2pt,topsep=2pt]
+  \item 使用 \verb|$$...$$| 排版行间公式；
+  \item 使用 \texttt{eqnarray} 环境排版多行公式；
+  \item 用斜体 $d$ 表示微分，用 \verb|*| 表示乘号；
+  \item 在公式内出现中文文字或全角标点；
+  \item 使用 \verb|\tag| 或手工空格改写公式编号；
+  \item 将公式截图后以图片形式插入正文。
+\end{itemize}
+
+% ============================================================
+\chapter{图表与代码}
+
+图表与代码承担信息压缩的功能，其排版质量直接影响文档的可读性。以下规定图、表、代码的格式与引用方式。
+
+\section{图}
+
+\begin{gui}
+图必须使用矢量格式（PDF、EPS）或分辨率不低于 300 dpi 的位图。不得插入截图形式的公式、表格与代码。
+\end{gui}
+
+\begin{gui}
+图置于 \texttt{figure} 浮动体，位置参数为 \texttt{[htbp]}，宽度不得超过 \verb|\linewidth|。仅在必要时使用 \texttt{[H]}，且不得因此造成整页空白。
+\end{gui}
+
+\begin{gui}
+图题置于图下方，格式为“图 编号　图题”，由 \verb|\caption| 自动生成编号；\verb|\label| 必须紧随 \verb|\caption| 之后，不得隔行或隔段。
+\end{gui}
+
+\begin{gui}
+子图使用 \texttt{subcaption} 宏包的 \texttt{subfigure} 环境，子图题置于子图下方，主图题概括全部子图的内容。
+\end{gui}
+
+\begin{gui}
+图中文字字号不得小于 7 pt；坐标轴、图例与单位必须完整，不得依赖正文解释图中符号。
+\end{gui}
+
+\section{表}
+
+\begin{gui}
+表格一律采用三线表，使用 \texttt{booktabs} 的 \verb|\toprule|、\verb|\midrule|、\verb|\bottomrule|。不得使用竖线、双横线与网格线。
+\end{gui}
+
+\begin{gui}
+表题置于表上方，格式为“表 编号　表题”；\verb|\label| 紧随 \verb|\caption|。表格内容使用小五号，列宽不足时调整列宽而非缩小字号。
+\end{gui}
+
+\begin{gui}
+表头必须注明量与单位；同一列数据的小数位数一致，数值按小数点或个位对齐。缺测数据以“—”表示，不得留空。
+\end{gui}
+
+\begin{gui}
+跨页表格使用 \texttt{longtable}，并在每页重复表头。不得将一张表拆成多个浮动体，也不得用图片代替表格。
+\end{gui}
+
+三线表的示例如表 \ref{tab:example} 所示。
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{不同网格尺寸下的误差与收敛阶}\label{tab:example}
+  \begin{tabular}{@{}cccc@{}}
+    \toprule
+    网格数 $N$ & 步长 $h$ & 最大误差 $e_{N}$ & 收敛阶 \\
+    \midrule
+    16  & $6.25\times10^{-2}$ & $3.42\times10^{-2}$ & — \\
+    32  & $3.13\times10^{-2}$ & $8.71\times10^{-3}$ & 1.97 \\
+    64  & $1.56\times10^{-2}$ & $2.19\times10^{-3}$ & 1.99 \\
+    128 & $7.81\times10^{-3}$ & $5.48\times10^{-4}$ & 2.00 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{图表引用}
+
+\begin{gui}
+正文必须先引用、后出现图表，引用格式为“如图 \ref{fig:layout} 所示”“见表 \ref{tab:example}”。不得使用“见下图”“如上表”等随版式变化的表述。
+\end{gui}
+
+\begin{gui}
+图表编号由 \LaTeX{} 自动生成，正文引用必须使用 \verb|\ref|。不得手写编号，也不得在引用中附加序号以外的说明。
+\end{gui}
+
+\begin{gui}
+每个图表必须在正文中至少被引用一次。未被引用的图表应删除或并入其他图表，不得作为装饰保留。
+\end{gui}
+
+\section{代码}
+
+\begin{gui}
+代码使用 \texttt{listings} 宏包的 \texttt{lstlisting} 环境排版，样式由导言区统一设置，配置见代码 \ref{lst:lstset}。不得使用截图或大段 \texttt{verbatim} 排版代码。
+\end{gui}
+
+\begin{lstlisting}[caption={代码排版样式的统一配置},label={lst:lstset},language={[LaTeX]TeX}]
+\lstset{
+  basicstyle  = \ttfamily\small,
+  numbers     = left,
+  numberstyle = \tiny,
+  frame       = single,
+  breaklines  = true,
+  captionpos  = b
+}
+\end{lstlisting}
+
+\begin{gui}
+单行代码不超过 80 个半角字符。超长行必须开启 \texttt{breaklines} 自动折行，不得为排版而手工插入换行。
+\end{gui}
+
+\begin{gui}
+代码清单必须有编号与标题，标题置于代码下方，格式为“代码 编号　标题”。正文引用格式为“代码 \ref{lst:newton}”，引用规则与图表相同。
+\end{gui}
+
+\begin{gui}
+代码中的注释可以使用中文文字，但标点一律使用半角；不得出现全角空格、制表符与不可见字符。不得在代码中保留调试输出、真实密钥、个人路径与注释掉的废弃代码。
+\end{gui}
+
+\begin{lstlisting}[caption={牛顿迭代法伪代码},label={lst:newton},language={}]
+for k = 0, 1, 2, ... do
+    x_{k+1} = x_k - f(x_k) / f'(x_k)
+    if |x_{k+1} - x_k| < tol then
+        break
+    end if
+end for
+\end{lstlisting}
+
+代码 \ref{lst:newton} 的编号、标题与引用均由环境自动处理，正文中的“代码 \ref{lst:newton}”不包含任何手工编号。
+
+% ============================================================
+\chapter{引用、参考文献与目录}
+
+引用体系保证文档内部与外部信息可追溯。以下规定交叉引用的机制、文献的著录格式与目录的生成方式。
+
+\section{交叉引用}
+
+\begin{gui}
+所有可编号对象（章节、公式、图、表、定理、代码、附录）必须具有唯一标签。标签必须紧跟计数器命令之后，例如 \verb|\caption|、\verb|\section| 或 \verb|\begin{thm}|。
+\end{gui}
+
+\begin{gui}
+引用一律使用 \verb|\ref| 或 \verb|\eqref|，引用结果必须显示编号。不得用“见上文”“同上”“如前所述”代替编号引用；确需指代时，必须在首次引用中给出完整编号。
+\end{gui}
+
+\begin{gui}
+引用编号与名词之间留一个空格，如“图 \ref{fig:layout}”“式 \eqref{equ:ivp}”“定理 \ref{thm:contraction}”。公式引用使用 \verb|\eqref| 自动生成圆括号，不得手工添加括号。
+\end{gui}
+
+\section{文献引用}
+
+\begin{gui}
+参考文献采用顺序编码制，按正文首次引用顺序编号，著录格式执行 GB/T 7714—2015 的规定\cite{gbt7714}。
+\end{gui}
+
+\begin{gui}
+文献引用使用 \verb|\cite|；多篇连续文献合并标注，如 [1-3]。引用置于被引内容之后、句末标点之前。
+\end{gui}
+
+\begin{gui}
+不得引用未阅读的文献；不得引用无法溯源的网络内容。网络资源必须注明访问日期与稳定的访问路径。
+\end{gui}
+
+\begin{gui}
+引用他人的观点、数据与图表必须注明出处；直接引用原文须加引号并标注页码。转引文献应注明原始出处。
+\end{gui}
+
+\begin{gui}
+同一文献在全文中使用同一引用键，引用键格式为“作者姓+年份”，如 \texttt{lamport1994}。修改引用键必须同步更新参考文献表与全部引用。
+\end{gui}
+
+\section{参考文献表}
+
+\begin{gui}
+参考文献表置于正文之后、附录之前，标题“参考文献”不编号，并列入目录。每条文献的排列顺序与正文首次引用顺序一致。
+\end{gui}
+
+\begin{gui}
+每条文献必须按文献类型标注标识代码，常见类型见表 \ref{tab:bibtypes}。缺项、错项或格式不一致均视为不合格。
+\end{gui}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{常见文献类型与著录要点}\label{tab:bibtypes}
+  \begin{tabularx}{\textwidth}{@{}p{3.2cm}p{1.8cm}X@{}}
+    \toprule
+    文献类型 & 标识代码 & 必备著录项 \\
+    \midrule
+    专著 & [M] & 作者、书名、版次、出版地、出版社、出版年 \\
+    期刊论文 & [J] & 作者、题名、刊名、年、卷（期）、页码或 DOI \\
+    学位论文 & [D] & 作者、题名、学校所在地、学校名称、年份 \\
+    标准 & [S] & 标准名称、标准号、出版地、出版社、年份 \\
+    电子资源 & [EB/OL] & 作者、题名、引用日期、访问路径 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{gui}
+作者不超过 3 人时全部列出；超过 3 人时列前 3 人后加“等”，西文加“et al.”。西文作者姓前名后，名使用缩写。
+\end{gui}
+
+\begin{gui}
+参考文献表只列出正文引用过的文献，不得列入未引用文献；文献序号必须连续，不得跳号。
+\end{gui}
+
+\section{目录}
+
+\begin{gui}
+目录由 \verb|\tableofcontents| 自动生成，禁止手工编写。目录深度与正文编号深度一致，均为 2 级，即包含章与节。
+\end{gui}
+
+\begin{gui}
+目录使用双栏、小号字排版，置于前置部分。目录本身不编号，也不列入目录。
+\end{gui}
+
+\begin{gui}
+目录中的标题文字必须与正文标题逐字一致，不得使用简称或改写。修改标题或增删内容后，必须重新编译至少两遍并核对目录页码。
+\end{gui}
+
+\section{脚注}
+
+\begin{gui}
+脚注编号每页重新开始。脚注标记置于被注释内容之后、句末标点之前，全文位置必须统一。
+\end{gui}
+
+\begin{gui}
+脚注仅用于补充说明，单条不超过 3 行。不得用脚注放置参考文献、大段论证或图表。
+\end{gui}
+
+\begin{gui}
+一个位置只允许一个脚注标记。同一处需要多条说明时，应合并为一条脚注，按分号分隔。
+\end{gui}
+
+% ============================================================
+\chapter{编号体系与交叉引用规范}
+
+编号是文档内部定位的基础。以下规定编号的组成、各类对象的编号格式、标签命名与引用书写方式。
+
+\section{编号总则}
+
+\begin{gui}
+所有编号由 \LaTeX{} 自动生成，禁止手写。编号由上级编号与序号组成，层级之间用半角句点分隔。
+\end{gui}
+
+\begin{gui}
+编号必须连续、唯一、稳定。增删内容后由重新编译自动重排，不得手工修补编号。
+\end{gui}
+
+\begin{gui}
+附录中的编号使用大写字母前缀，如“附录 A”“式 (A.1)”“图 A.1”，与正文编号相互独立。
+\end{gui}
+
+\begin{gui}
+编号深度与章节层级一致，为“章.节.序号”，不得使用四级以上编号。
+\end{gui}
+
+\section{各类对象编号}
+
+\begin{gui}
+表 \ref{tab:numbering} 是唯一允许的编号格式，正文中不得出现其他形式的编号。
+\end{gui}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{各类对象的编号格式}\label{tab:numbering}
+  \begin{tabularx}{\textwidth}{@{}p{3.0cm}p{4.6cm}X@{}}
+    \toprule
+    对象 & 编号格式 & 生成方式 \\
+    \midrule
+    章 & 第 1 章 & \texttt{\textbackslash chapter} \\
+    节 & 1.1 & \texttt{\textbackslash section} \\
+    小节 & 1.1.1 & \texttt{\textbackslash subsection} \\
+    公式 & (1.2) & \texttt{equation} \\
+    图 & 图 1.2 & \texttt{figure} 与 \texttt{\textbackslash caption} \\
+    表 & 表 1.2 & \texttt{table} 与 \texttt{\textbackslash caption} \\
+    定理类 & 定理 1.2.1 & 定理类环境计数器 \\
+    代码 & 代码 1.2 & \texttt{lstlisting} 与 \texttt{\textbackslash caption} \\
+    附录 & 附录 A & \texttt{\textbackslash appendix} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{标签命名}
+
+\begin{gui}
+标签名使用“前缀:语义名”格式，全部小写，只含英文字母、数字与连字符。不得使用中文、空格与大写字母。
+\end{gui}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{标签前缀约定}\label{tab:labels}
+  \begin{tabularx}{\textwidth}{@{}p{3.2cm}p{2.2cm}X@{}}
+    \toprule
+    对象 & 前缀 & 命名示例 \\
+    \midrule
+    章、节 & \texttt{sec:} & \texttt{sec:existence} \\
+    公式 & \texttt{equ:} & \texttt{equ:ivp} \\
+    图 & \texttt{fig:} & \texttt{fig:layout} \\
+    表 & \texttt{tab:} & \texttt{tab:sizes} \\
+    定义 & \texttt{def:} & \texttt{def:lipschitz} \\
+    定理 & \texttt{thm:} & \texttt{thm:contraction} \\
+    代码 & \texttt{lst:} & \texttt{lst:skeleton} \\
+    附录 & \texttt{app:} & \texttt{app:check} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{gui}
+标签必须全局唯一，同一对象只能有一个标签；不得复用已删除对象的标签名。标签应描述对象内容而非序号，例如 \texttt{equ:ivp} 优于 \texttt{equ:1}。
+\end{gui}
+
+\begin{gui}
+修改标签必须同步更新全部引用，并重新编译验证。不得保留指向旧标签的引用，也不得使用重复定义的标签。
+\end{gui}
+
+\section{引用的书写与位置}
+
+\begin{gui}
+引用格式为“图 1.2”“表 1.2”“式 (1.2)”“定理 1.2.1”“代码 1.2”“附录 A”。名词与编号之间空一格，公式编号使用圆括号。
+\end{gui}
+
+\begin{gui}
+引用必须紧邻相关论述，不得跨章引用而不加说明。引用不得只出现在图表标题或脚注中。
+\end{gui}
+
+\begin{gui}
+禁止“见下页”“如上图”“第 3 节”等依赖版面或手工编号的表述。页码引用仅用于外部文献，不得用于文档内部对象。
+\end{gui}
+
+\begin{gui}
+同一段落中同一对象引用不超过两次；第二次起使用“该图”“上式”等指代，避免重复堆叠编号。
+\end{gui}
+
+\section{编译收敛}
+
+\begin{gui}
+含目录与交叉引用的文档必须连续编译 XeLaTeX 至少两遍。使用参考文献数据库时，按“XeLaTeX → BibTeX/biber → XeLaTeX → XeLaTeX”的顺序执行。
+\end{gui}
+
+\begin{gui}
+编译日志中不得出现“undefined references”“undefined citations”“Label(s) may have changed”。出现任一提示即视为编译未通过，必须查明原因。
+\end{gui}
+
+\begin{gui}
+不得手工编辑 \texttt{.aux}、\texttt{.toc} 等中间文件。编号异常时，删除中间文件后重新完整编译。
+\end{gui}
+
+% ============================================================
+\chapter{排版注意事项}
+
+以下规定文档的语气、详略、常见错误的规避方法与编译输出的校验标准，是交付前的最后一道检查。
+
+\section{语气与文体}
+
+\begin{gui}
+使用正式、客观、严谨的书面语。不得使用口语、网络用语、感叹句、反问句与拟人化表达。
+\end{gui}
+
+\begin{gui}
+叙述主体使用“本文”“本规范”“本节”或第三人称，不得使用“我”“我们”“你”“大家”。
+\end{gui}
+
+\begin{gui}
+同一术语在全文中必须保持同一写法与含义。首次出现时给出定义或中英文全称，此后不得混用同义词。
+\end{gui}
+
+\begin{gui}
+结论必须有依据。不得用“显然”“众所周知”代替论证；不得用“大概”“可能”描述已确定的事实。
+\end{gui}
+
+\begin{gui}
+单句不超过 40 个汉字，一句话只表达一个判断。连续长句应拆分为短句，避免多重嵌套。
+\end{gui}
+
+表 \ref{tab:tone} 给出常见口语表达与规范表达的对照。
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{口语表达与规范表达对照}\label{tab:tone}
+  \begin{tabularx}{\textwidth}{@{}XX@{}}
+    \toprule
+    口语化表达 & 规范表达 \\
+    \midrule
+    我们觉得这个算法挺好的 & 该算法在给定测试集上的表现优于基线方法 \\
+    这个结论显然成立 & 由定理 2.1 可直接推出该结论 \\
+    下面我们来看一下实验结果 & 本节给出实验结果并分析其误差来源 \\
+    大概需要三秒左右 & 单次迭代平均耗时 3.0 s（10 次测量的均值） \\
+    很多人都这么做 & 已有研究采用相同处理方式 \\
+    由于篇幅所限，推导略 & 完整推导见附录 A \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{gui}
+修订时必须逐条消除表 \ref{tab:tone} 中的口语化表达；同一含义在全文中的表述必须一致。
+\end{gui}
+
+\section{内容详略}
+
+\begin{gui}
+每节首段先给出本节结论或目的，再展开论证。读者只读首段也应能把握该节要点。
+\end{gui}
+
+\begin{gui}
+一段只讨论一个主题。删除重复表述、无信息量的过渡句与和主题无关的背景材料；同一事实只陈述一次。
+\end{gui}
+
+\begin{gui}
+不同类型文档的内容粒度按表 \ref{tab:granularity} 执行，不得将论文写成手册，也不得将手册写成论文。
+\end{gui}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{不同类型文档的内容粒度}\label{tab:granularity}
+  \begin{tabularx}{\textwidth}{@{}p{2.2cm}p{1.9cm}p{3.6cm}p{2.8cm}X@{}}
+    \toprule
+    文档类型 & 篇幅 & 公式与推导 & 背景与综述 & 图表与示例 \\
+    \midrule
+    技术论文 & 8 页以上 & 完整推导，关键步骤不省略，冗长推导入附录 & 独立综述 & 图表须被引用，1～2 个完整示例 \\
+    技术报告 & 5～20 页 & 给出关键公式与结论 & 简要背景 & 数据图表完整，按需举例 \\
+    用户手册 & 按功能而定 & 仅列结论公式 & 仅必要概念 & 操作流程图与界面截图，每功能 1 个示例 \\
+    项目资料 & 按项目而定 & 参数与结论 & 项目背景与约束 & 架构图、流程图、接口表，1～2 个配置示例 \\
+    课程讲义 & 按课时而定 & 完整证明与推导 & 与前后章节的衔接 & 示意图为主，每节 1～2 个例题 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{gui}
+摘要与导语不超过 300 字，不包含图表、公式与文献引用。结论只列主要结果与局限，不复述全文。
+\end{gui}
+
+\begin{gui}
+附录用于放置不影响主线阅读的推导、数据与代码。正文必须引用附录，附录不得成为正文的隐藏部分。
+\end{gui}
+
+\section{常见排版错误与避坑}
+
+\begin{gui}
+表 \ref{tab:pitfalls} 列出的错误必须在交付前逐项排查。同类错误在同一文档中出现两次以上，视为排版不合格。
+\end{gui}
+
+{\small
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{6pt}
+\begin{longtable}{@{}p{4.6cm}p{4.2cm}p{6.4cm}@{}}
+  \caption{常见排版错误及其修正方法}\label{tab:pitfalls}\\
+  \toprule
+  现象 & 原因 & 正确做法 \\
+  \midrule
+  \endfirsthead
+  \toprule
+  现象 & 原因 & 正确做法 \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endlastfoot
+  命令或标签中出现中文标点 & 输入法未切换，全角字符被当作普通字符 & 命令、环境、标签、文件名一律使用英文半角 \\
+  图表编号与正文不一致 & 手工书写编号，增删后未同步 & 使用 \texttt{\textbackslash label} 与 \texttt{\textbackslash ref}，编号自动生成 \\
+  同一文档并存“图 3”与“图 2.1” & 编号体系不统一 & 全文执行第 7 章的编号格式 \\
+  段落使用 \texttt{\textbackslash\textbackslash} 强制换行 & 行距异常，段末出现孤行 & 仅用空行分段，断行交由引擎处理 \\
+  图表集中漂移到章末 & 浮动参数单一且正文未引用 & 使用 \texttt{[htbp]}，先引用后出现 \\
+  表格跨页断裂且无表头 & 未使用 \texttt{longtable} & 长表改用 \texttt{longtable} 并重复表头 \\
+  公式编号错乱或重复 & 使用 \texttt{eqnarray} 或手工 \texttt{\textbackslash tag} & 统一使用 \texttt{equation}、\texttt{align} \\
+  编译后引用显示“??” & 未编译第二遍或标签拼写错误 & 连续编译两遍并核对标签 \\
+  插图模糊或带白边 & 位图分辨率不足或截图插入 & 使用矢量图或 300 dpi 以上原图 \\
+  代码超出右边距 & 单行过长且未开启折行 & 单行不超过 80 字符并开启 \texttt{breaklines} \\
+  行间公式缺少标点 & 误认为公式不需要标点 & 按语义补逗号或句号 \\
+  PDF 字体未嵌入 & 使用了系统缺失的字体 & 统一使用模板字体，交付前用 \texttt{pdffonts} 检查 \\
+  目录页码与正文不符 & \texttt{.toc} 未更新 & 删除中间文件后重新编译两遍 \\
+  同一文档出现多套字体 & 局部滥用 \texttt{\textbackslash heiti}、\texttt{\textbackslash kaishu} & 强调统一使用 \texttt{\textbackslash textbf} 或 \texttt{\textbackslash emph} \\
+\end{longtable}
+}
+
+\begin{gui}
+排版错误必须在源文件中修正，不得通过缩小字号、加大页边距或插入空白页掩盖问题。
+\end{gui}
+
+\section{编译输出校验}
+
+\begin{gui}
+交付前必须完成以下校验，全部通过后方可判定文档编译通过：
+\begin{enumerate}[label=(\alph*),leftmargin=2.5em,itemsep=1pt,topsep=2pt]
+  \item 编译日志为 0 error；超过 5 pt 的 overfull box 必须修复；
+  \item 全文无“??”、无 undefined references 与 undefined citations；
+  \item 目录、页码、图表与公式编号和正文一致；
+  \item 字体全部嵌入，\texttt{pdffonts} 输出的 emb 列均为 yes；
+  \item 图表清晰、位置合理，且均在正文中被引用；
+  \item 行间公式标点完整，编号连续；
+  \item 超链接可点击，链接颜色在黑白打印下仍可辨认；
+  \item PDF 属性中的标题、作者、主题与实际文档一致；
+  \item 打印预览无内容越界、无空白页、无重叠；
+  \item PDF 由当前源码编译生成，与源码内容一致。
+\end{enumerate}
+\end{gui}
+
+\begin{gui}
+校验时以最新一次编译的日志为准。日志不作为交付物，但必须保留至审核结束，以便复核。
+\end{gui}
+
+校验命令见代码 \ref{lst:compile}，两条编译命令缺一不可。
+
+\begin{lstlisting}[caption={编译与字体校验命令},label={lst:compile},language={}]
+xelatex -interaction=nonstopmode thesis.tex
+xelatex -interaction=nonstopmode thesis.tex
+pdffonts thesis.pdf
+\end{lstlisting}
+
+\section{提交与版本}
+
+\begin{gui}
+交付内容必须包含源码、模板文件、图片源文件与最终 PDF，不得只交付 PDF。压缩包内目录结构与编译时保持一致。
+\end{gui}
+
+\begin{gui}
+版本号采用“主版本.次版本”格式：结构性修改升主版本，文字与格式微调升次版本。版本号与日期标注于标题页。
+\end{gui}
+
+\begin{gui}
+PDF 文件名与主控文件同名，不得使用“最终版”“修改版”“副本”等字样。文件修改时间与交付记录一致。
+\end{gui}
+
+\begin{gui}
+提交前必须清理中间文件与本地配置，确认源码可在干净目录中一次编译通过，不依赖任何未交付的本地文件。
+\end{gui}
+
+% ============================================================
+% 参考文献
+% ============================================================
+\clearpage
+\addcontentsline{toc}{chapter}{参考文献}
+\begin{thebibliography}{9}
+  \bibitem{lamport1994}
+  LAMPORT L. \emph{\LaTeX: A Document Preparation System}[M]. 2nd ed. Reading, MA: Addison-Wesley, 1994.
+
+  \bibitem{ctex}
+  CTEX 开发小组. ctex: 中文 \LaTeX{} 文档类与宏包[EB/OL]. (2023-06-01)[2025-11-30]. \url{https://ctan.org/pkg/ctex}.
+
+  \bibitem{gbt7714}
+  国家质量监督检验检疫总局, 中国国家标准化管理委员会. 信息与文献\quad 参考文献著录规则: GB/T 7714—2015[S]. 北京: 中国标准出版社, 2015.
+\end{thebibliography}
+
+% ============================================================
+% 附录
+% ============================================================
+\clearpage
+\appendix
+
+\chapter{提交前检查清单}\label{app:check}
+
+本清单与第 8 章配合使用。逐项确认并在项目记录中登记后，方可提交文档。
+
+\noindent\textbf{结构}
+\begin{itemize}[label=$\square$,leftmargin=2.2em,itemsep=1pt,topsep=2pt]
+  \item 主控文件只含导言区与 \verb|\include|，无具体正文；
+  \item 章文件命名与 \verb|\include| 参数一致，一章一文件；
+  \item 每章有不编号导语，且不超过 150 字；
+  \item 章节层级未跳级，标题为名词短语且无标点。
+\end{itemize}
+
+\noindent\textbf{格式}
+\begin{itemize}[label=$\square$,leftmargin=2.2em,itemsep=1pt,topsep=2pt]
+  \item 纸张、页边距、字号与行距符合第 3 章；
+  \item 页眉页脚正确，首页无页眉，页码连续；
+  \item 中文使用全角标点，公式、代码与标签使用半角；
+  \item 无手工断行、手工缩进与手工分页。
+\end{itemize}
+
+\noindent\textbf{公式}
+\begin{itemize}[label=$\square$,leftmargin=2.2em,itemsep=1pt,topsep=2pt]
+  \item 编号公式均在正文中被引用，编号连续；
+  \item 行间公式末尾均有标点；
+  \item 微分、向量、算子与单位符号符合第 4 章。
+\end{itemize}
+
+\noindent\textbf{图表与代码}
+\begin{itemize}[label=$\square$,leftmargin=2.2em,itemsep=1pt,topsep=2pt]
+  \item 图题在下、表题在上，编号连续；
+  \item 图表均被正文引用，引用格式正确；
+  \item 表格为三线表，长表使用 \texttt{longtable}；
+  \item 代码清单有编号与标题，单行不超过 80 字符；
+  \item 代码中无调试语句、密钥与绝对路径。
+\end{itemize}
+
+\noindent\textbf{引用}
+\begin{itemize}[label=$\square$,leftmargin=2.2em,itemsep=1pt,topsep=2pt]
+  \item 所有 \verb|\ref| 均显示编号，无“??”；
+  \item 参考文献均被正文引用，著录项完整；
+  \item 目录页码与正文一致，标题逐字一致。
+\end{itemize}
+
+\noindent\textbf{编译与交付}
+\begin{itemize}[label=$\square$,leftmargin=2.2em,itemsep=1pt,topsep=2pt]
+  \item XeLaTeX 连续编译两遍，日志为 0 error；
+  \item 无 undefined references 与 undefined citations；
+  \item 字体全部嵌入，\texttt{pdffonts} 检查通过；
+  \item 目视检查无越界、重叠与空白页；
+  \item 交付源码、模板、图片源文件与最终 PDF。
+\end{itemize}
+
+\chapter{常用命令与排版速查}\label{app:commands}
+
+以下命令均由项目模板统一定义，正文必须优先使用。新增简化命令须先在本表登记，再写入导言区。
+
+\begin{center}
+  \small
+  \captionof{table}{模板提供的简化命令}\label{tab:commands}
+  \begin{tabularx}{\textwidth}{@{}p{2.6cm}p{4.2cm}X@{}}
+    \toprule
+    符号或写法 & 命令 & 说明 \\
+    \midrule
+    $\N$ & \texttt{\textbackslash N} & 自然数集 \\
+    $\R$ & \texttt{\textbackslash R} & 实数集 \\
+    $\dd x$ & \texttt{\textbackslash dd} & 微分符号，输出正体 d \\
+    $\p{f}{x}$ & \texttt{\textbackslash p\{f\}\{x\}} & 一阶偏导数 \\
+    $\p{f}{x}[2]$ & \texttt{\textbackslash p\{f\}\{x\}[2]} & 二阶偏导数 \\
+    $\diam$ & \texttt{\textbackslash diam} & 直径算子 \\
+    $\Dom$ & \texttt{\textbackslash Dom} & 定义域算子 \\
+    $\Rg$ & \texttt{\textbackslash Rg} & 值域算子 \\
+    $\graph$ & \texttt{\textbackslash graph} & 图像算子 \\
+    $\trace$ & \texttt{\textbackslash trace} & 迹算子 \\
+    $\diag$ & \texttt{\textbackslash diag} & 对角矩阵算子 \\
+    $\emptyset$ & \texttt{\textbackslash emptyset} & 空集 \\
+    \bottomrule
+  \end{tabularx}
+\end{center}
+
+\vspace{0.8em}
+
+\begin{center}
+  \small
+  \captionof{table}{常用宏包及其用途}\label{tab:packages}
+  \begin{tabularx}{\textwidth}{@{}p{4.2cm}X@{}}
+    \toprule
+    宏包 & 用途 \\
+    \midrule
+    \texttt{geometry} & 纸张尺寸与页边距设置 \\
+    \texttt{fancyhdr} & 页眉页脚设置 \\
+    \texttt{amsmath}、\texttt{amsthm}、\texttt{amssymb} & 数学公式、定理环境与数学符号 \\
+    \texttt{bm} & 数学粗体符号 \\
+    \texttt{graphicx}、\texttt{subcaption} & 插图与子图 \\
+    \texttt{booktabs}、\texttt{tabularx} & 三线表与自适应列宽表格 \\
+    \texttt{listings} & 代码排版 \\
+    \texttt{caption} & 图表标题格式 \\
+    \texttt{hyperref} & 超链接、书签与 PDF 属性 \\
+    \texttt{enumitem} & 列表间距与标签定制 \\
+    \bottomrule
+  \end{tabularx}
+\end{center}
+
+以上宏包由模板统一加载，正文不得重复加载或改动其全局设置。确需新增宏包时，必须先在团队内确认兼容性，再加入模板文件。
+
+\end{document}

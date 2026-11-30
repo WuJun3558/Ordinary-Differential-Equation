@@ -6,6 +6,8 @@
 \definecolor{myyellow}{RGB}{210,190,10}
 \definecolor{mygreen}{RGB}{100,200,100}
 \definecolor{myorange}{RGB}{204,102,0}
+\definecolor{codegray}{RGB}{110,110,110}   % 代码注释与行号灰
+\definecolor{codebg}{RGB}{248,248,248}     % 代码背景浅灰
 
 %数学公式宏包
 \RequirePackage{amsmath}
@@ -24,40 +26,46 @@
 \RequirePackage{geometry}    % 调整页面边距，避免溢出（可选但推荐）
 
 \RequirePackage{multicol}
+\RequirePackage{booktabs}    % 三线表
+\RequirePackage{longtable}   % 跨页长表
+\RequirePackage{tabularx}    % 自适应列宽表
+\RequirePackage{array}       % 列格式增强
+\RequirePackage{enumitem}    % 列表间距控制
+\RequirePackage{listings}    % 代码排版
 
 % LuYaming's code 定理等环境
-%定义
+%定义（编号形如“章.节.序号”，如 1.1.1）
 \newcounter{defcon}[section]
-\newcommand{\defcon}{\arabic{defcon}}
-\newenvironment{deff}[1][]{\par\refstepcounter{defcon}\textbf{\textcolor{myred}{【定义\defcon】#1}}}{\par}
+\renewcommand{\thedefcon}{\thesection.\arabic{defcon}}
+\newenvironment{deff}[1][]{\par\refstepcounter{defcon}\textbf{\textcolor{myred}{【定义\thedefcon】#1}}}{\par}
 %公理
 \newcounter{Axcon}[section]
-\newcommand{\Axcon}{\arabic{Axcon}}
-\newenvironment{Ax}[1][]{\par\refstepcounter{Axcon}\textbf{\textcolor{myred}{【公理\Axcon】#1}}}{\par}
+\renewcommand{\theAxcon}{\thesection.\arabic{Axcon}}
+\newenvironment{Ax}[1][]{\par\refstepcounter{Axcon}\textbf{\textcolor{myred}{【公理\theAxcon】#1}}}{\par}
 %定理
 \newcounter{thmcon}[section]
-\newcommand{\thmcon}{\arabic{thmcon}}
-\newenvironment{thm}[1][]{\par\refstepcounter{thmcon}\textbf{\textcolor{myblue1}{【定理\thmcon】#1}}}{\par}
+\renewcommand{\thethmcon}{\thesection.\arabic{thmcon}}
+\newenvironment{thm}[1][]{\par\refstepcounter{thmcon}\textbf{\textcolor{myblue1}{【定理\thethmcon】#1}}}{\par}
 %命题
 \newcounter{propcon}[section]
-\newcommand{\propcon}{\arabic{propcon}}
-\newenvironment{prop}[1][]{\par\refstepcounter{propcon}\textbf{\textcolor{myblue1}{【命题\propcon】#1}}}{\par}
+\renewcommand{\thepropcon}{\thesection.\arabic{propcon}}
+\newenvironment{prop}[1][]{\par\refstepcounter{propcon}\textbf{\textcolor{myblue1}{【命题\thepropcon】#1}}}{\par}
 %推论
 \newcounter{corcon}[section]
-\newcommand{\corcon}{\arabic{corcon}}
-\newenvironment{cor}[1][]{\par\refstepcounter{corcon}\textbf{\textcolor{myblue1}{【推论\corcon】#1}}}{\par}
+\renewcommand{\thecorcon}{\thesection.\arabic{corcon}}
+\newenvironment{cor}[1][]{\par\refstepcounter{corcon}\textbf{\textcolor{myblue1}{【推论\thecorcon】#1}}}{\par}
 %引理
 \newcounter{lemcon}[section]
-\newcommand{\lemcon}{\arabic{lemcon}}
-\newenvironment{lem}[1][]{\par\refstepcounter{lemcon}\textbf{\textcolor{myorange}{【引理\lemcon】#1}}}{\par}
+\renewcommand{\thelemcon}{\thesection.\arabic{lemcon}}
+\newenvironment{lem}[1][]{\par\refstepcounter{lemcon}\textbf{\textcolor{myorange}{【引理\thelemcon】#1}}}{\par}
 %例
 \newcounter{egcon}[section]
-\newcommand{\egcon}{\arabic{egcon}}
-\newenvironment{eg}[1][]{\par\refstepcounter{egcon}\textbf{\textcolor{mygreen}{【例\egcon】#1}}}{\par}
+\renewcommand{\theegcon}{\thesection.\arabic{egcon}}
+\newenvironment{eg}[1][]{\par\refstepcounter{egcon}\textbf{\textcolor{mygreen}{【例\theegcon】#1}}}{\par}
 %练习
 \newcounter{examcon}[section]
-\newcommand{\examcon}{\arabic{examcon}}
-\newenvironment{exam}[1][]{\par\refstepcounter{examcon}\textbf{\textcolor{mygreen}{【练习\examcon】#1}}}{\par}
+\renewcommand{\theexamcon}{\thesection.\arabic{examcon}}
+\newenvironment{exam}[1][]{\par\refstepcounter{examcon}\textbf{\textcolor{mygreen}{【练习\theexamcon】#1}}}{\par}
 %注
 \newenvironment{rmk}{\par\textbf{\textcolor{myyellow}{【注】}}}{\par}
 %证明
@@ -89,16 +97,89 @@
     }}\nolimits%
 }
 
+%========== 正文版式参数 ==========
+\linespread{1.3}                    % 行距 1.3 倍
+\setlength{\parindent}{2em}         % 首行缩进两字
+\setlength{\emergencystretch}{1em}
+\widowpenalty=10000                 % 禁止孤行
+\clubpenalty=10000                  % 禁止寡行
+\setcounter{secnumdepth}{2}         % 编号到 subsection
+\setcounter{tocdepth}{2}            % 目录到 subsection
 
-%页眉页脚
+%========== 章节标题格式 ==========
+\ctexset{
+  chapter = {
+    format     = {\centering\heiti\zihao{2}},
+    aftername  = \quad,
+    beforeskip = 2.4ex plus .4ex minus .2ex,
+    afterskip  = 1.6ex plus .2ex
+  },
+  section = {
+    format     = {\centering\heiti\zihao{-3}},
+    aftername  = \quad,
+    beforeskip = 2.2ex plus .4ex minus .2ex,
+    afterskip  = 1.4ex plus .2ex
+  },
+  subsection = {
+    format     = {\heiti\zihao{-4}},
+    aftername  = \hspace{0.6em},
+    beforeskip = 1.6ex plus .3ex minus .2ex,
+    afterskip  = 0.9ex plus .2ex
+  },
+  subsubsection = {
+    format     = {\heiti\zihao{5}},
+    aftername  = \hspace{0.5em}
+  }
+}
+
+%========== 图表题注格式 ==========
+\captionsetup{
+  font          = small,
+  labelsep      = quad,
+  justification = centering
+}
+
+%========== 代码清单样式 ==========
+\renewcommand{\lstlistingname}{代码}
+\renewcommand{\lstlistlistingname}{代码清单}
+\lstset{
+  basicstyle      = \ttfamily\small,
+  keywordstyle    = \color{myblue1}\bfseries,
+  commentstyle    = \color{codegray},
+  stringstyle     = \color{myorange},
+  numbers         = left,
+  numberstyle     = \tiny\color{codegray},
+  numbersep       = 8pt,
+  frame           = single,
+  rulecolor       = \color{black!35},
+  backgroundcolor = \color{codebg},
+  breaklines      = true,
+  breakatwhitespace = true,
+  columns         = fullflexible,
+  keepspaces      = true,
+  showstringspaces = false,
+  captionpos      = b,
+  tabsize         = 4,
+  xleftmargin     = 2em,
+  xrightmargin    = 1em,
+  aboveskip       = 1ex,
+  belowskip       = 1ex
+}
+\AtBeginDocument{%
+  \@addtoreset{lstlisting}{chapter}%
+  \renewcommand{\thelstlisting}{\thechapter.\arabic{lstlisting}}%
+}
+
+
+%页眉页脚（外侧为节标题、内侧为章标题，页码居中置于页脚，字号小五）
 \RequirePackage{fancyhdr}
 \pagestyle{fancy}
 \renewcommand{\chaptermark}[1]{\markboth{#1}{}}
 \renewcommand{\sectionmark}[1]{\markright{\thesection\ #1}}
 \fancyhf{}
-\fancyfoot[C]{\bfseries\thepage}
-\fancyhead[LO]{\bfseries\rightmark}
-\fancyhead[RE]{\bfseries\leftmark}
+\fancyfoot[C]{\small\bfseries\thepage}
+\fancyhead[LE,RO]{\small\bfseries\rightmark}
+\fancyhead[LO,RE]{\small\bfseries\leftmark}
 \renewcommand{\headrulewidth}{0.4pt} % 注意不用 \setlength
 \renewcommand{\footrulewidth}{0pt}
 
@@ -129,10 +210,10 @@
 \renewcommand{\maketitle}{\begin{titlepage}
     \begin{center}
         \vspace*{8cm}
-        {\Huge\textbf{常微分方程}}
+        {\Huge\textbf{\@title}}
         
         \vspace{6cm}
         
-        {\LARGE 吴俊\\ \vspace{1.5ex} \today}
+        {\LARGE \@author\\ \vspace{1.5ex} \@date}
     \end{center}
 \end{titlepage}}
