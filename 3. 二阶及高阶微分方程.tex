@@ -1,5 +1,5 @@
-\chapter{二阶及高阶微分方程}
-前两章讨论的都是一阶微分方程. 本章讨论二阶及高阶微分方程，沿用第 1 章的记号，
+\chapter{二阶及高阶微分方程}\label{sec:higher-order-equations}
+前两章讨论的都是一阶微分方程. 本章讨论二阶及高阶微分方程，沿用第 \ref{sec:existence-uniqueness} 章的记号，
 用 $x=x(t)$ 表示未知函数，$t$ 表示自变量. 与一阶方程不同，高阶方程除少数可降阶
 的类型外，一般不能通过初等积分求出通解. 因此本章先介绍几类可降阶的方程，再建立
 线性方程的基本理论，最后讨论常系数线性方程的解法.
@@ -96,7 +96,7 @@ $t_0\in(a,b)$ 及任意 $x_0,x_0^{(1)},\dots,x_0^{(n-1)}$，方程 (\ref{equ:3.8
 \]
 \end{thm}
 \begin{pf1}
-高阶线性方程可化为微分方程组，具体证明可前往第四章，此处从略.
+高阶线性方程可化为微分方程组，具体证明可前往第 \ref{sec:systems-of-equations} 章，此处从略.
 \end{pf1}
 
 为了叙述方便，引入算子 $L$
@@ -130,7 +130,7 @@ L[x]\equiv\frac{d^n x}{dt^n}+a_1(t)\frac{d^{n-1}x}{dt^{n-1}}+\cdots
 否则称为非齐次线性方程. 根据命题\ref{prop:3.2.1}，我们可以得到如下性质.
 \begin{thm}[(叠加原理)]\label{thm:3.2.2}
 若 $x_1(t),x_2(t),\dots,x_k(t)$ 是方程 (\ref{equ:3.10}) 的 $k$ 个解，则它们的
-线性组合 $c_1x_1(t)+c_2x_2(t)+\cdots+c_kx_k(t)$ 也是 (\ref{equ:3.9}) 的解，其中
+线性组合 $c_1x_1(t)+c_2x_2(t)+\cdots+c_kx_k(t)$ 也是 (\ref{equ:3.10}) 的解，其中
 $c_1,c_2,\dots,c_k$ 为常数.
 \end{thm}
 \begin{pf1}
@@ -297,7 +297,7 @@ x_n(t_0)=0,\ x_n'(t_0)=0,\ \dots,\ x_n^{(n-1)}(t_0)=1
 $W(t_0)=1\neq0$，由推论 \ref{cor:3.2.3} 知这 $n$ 个解线性无关，于是有
 
 \begin{thm}\label{thm:3.2.5}
-$n$ 阶齐次线性方程 (\ref{equ:3.9}) 一定存在 $n$ 个线性无关的解.
+$n$ 阶齐次线性方程 (\ref{equ:3.10}) 一定存在 $n$ 个线性无关的解.
 \end{thm}
 
 下面的定理说明了 $n$ 个线性无关解就是一个基本解组, 即解空间的一组基.
@@ -334,7 +334,7 @@ $\varphi(t)$ 是 (\ref{equ:3.10}) 的解，且与 $x(t)$ 满足相同的初始�
 由定理 \ref{thm:3.2.6} 立即得到齐次线性方程的通解结构.
 \begin{thm}\label{thm:3.2.7}
 如果 $x_1(t),x_2(t),\dots,x_n(t)$ 是方程 (\ref{equ:3.10}) 的 $n$ 个线性无关解，
-则方程 (\ref{equ:3.9}) 的通解为
+则方程 (\ref{equ:3.10}) 的通解为
 \begin{equation}\label{equ:3.11}
 x(t)=c_1x_1(t)+c_2x_2(t)+\cdots+c_nx_n(t),
 \end{equation}
@@ -343,12 +343,12 @@ x(t)=c_1x_1(t)+c_2x_2(t)+\cdots+c_nx_n(t),
 
 综合上面的讨论，得到下列等价结论.
 \begin{thm}\label{thm:3.2.8}
-设 $x_1(t),x_2(t),\dots,x_n(t)$ 是方程 (\ref{equ:3.9}) 的 $n$ 个解，则下列命题
+设 $x_1(t),x_2(t),\dots,x_n(t)$ 是方程 (\ref{equ:3.10}) 的 $n$ 个解，则下列命题
 等价：
 \begin{enumerate}
-\item 方程 (\ref{equ:3.9}) 的通解为
+\item 方程 (\ref{equ:3.10}) 的通解为
 $\displaystyle x(t)=\sum_{i=1}^n c_ix_i(t)$；
-\item $x_1(t),x_2(t),\dots,x_n(t)$ 是 (\ref{equ:3.9}) 的基本解组；
+\item $x_1(t),x_2(t),\dots,x_n(t)$ 是 (\ref{equ:3.10}) 的基本解组；
 \item $x_1(t),x_2(t),\dots,x_n(t)$ 在 $(a,b)$ 上线性无关；
 \item 在 $(a,b)$ 上存在一点 $t_0$，使得 $W(t_0)\neq0$；
 \item 在 $(a,b)$ 上任一点 $t$，都有 $W(t)\neq0$.
@@ -526,7 +526,7 @@ x^{(n)}={}&c_1(t)x_1^{(n)}(t)+c_2(t)x_2^{(n)}(t)+\cdots+c_n(t)x_n^{(n)}(t)\\
 +\cdots+c_n'(t)x_n^{(n-1)}(t).
 \end{aligned}
 \]
-将上述 $x,x',\dots,x^{(n)}$ 代入 (\ref{equ:3.8})，并注意 $x_i$ 是 (\ref{equ:3.9})
+将上述 $x,x',\dots,x^{(n)}$ 代入 (\ref{equ:3.8})，并注意 $x_i$ 是 (\ref{equ:3.10})
 的解，便得
 \[
 c_1'(t)x_1^{(n-1)}(t)+c_2'(t)x_2^{(n-1)}(t)+\cdots
@@ -556,7 +556,9 @@ x(t)=\sum_{i=1}^n\gamma_ix_i(t)
 $x=\sum\limits_{i=1}^n x_i(t)\int\varphi_i(t)\,dt$.
 
 \section{线性齐次常系数方程}\label{sec:3.3}
-本节讨论系数为常数的齐次线性方程. 为此，先简要介绍复值函数与 Euler 公式.
+本节讨论常系数的齐次线性方程. 由于本课程的方程均为实系数，又由 \ref{sec:3.2} 节
+可知一定存在一组实基本解组，因此我们规定只接受实函数的解；然而推导过程需要
+用到复值计算，为此先简要介绍复值函数与 Euler 公式.
 
 \subsection{复值函数}
 若 $\varphi(t)$ 与 $\psi(t)$ 是区间 $(a,b)$ 上的实函数，$\mathrm{i}=\sqrt{-1}$ 为
@@ -627,14 +629,14 @@ e^{(\lambda_1+\lambda_2)t}=e^{\lambda_1t}e^{\lambda_2t},\qquad
 \end{aligned}
 \]
 
-下面给出线性方程复值解的概念. 设方程 (\ref{equ:3.9}) 中的 $a_i(t)$ 为实函数，
+下面给出线性方程复值解的概念. 设方程 (\ref{equ:3.10}) 中的 $a_i(t)$ 为实函数，
 若实变量复值函数 $x=z(t)=\varphi(t)+\mathrm{i}\psi(t)$ 满足该方程，则称 $z(t)$
-为方程 (\ref{equ:3.9}) 的\textbf{复值解}.
+为方程 (\ref{equ:3.10}) 的\textbf{复值解}.
 
 \begin{thm}\label{thm:3.3.1}
-若方程 (\ref{equ:3.9}) 的系数 $a_i(t)$ 均为实值函数，
-$z(t)=\varphi(t)+\mathrm{i}\psi(t)$ 是 (\ref{equ:3.9}) 的复值解，则 $z(t)$ 的
-实部 $\varphi(t)$、虚部 $\psi(t)$ 以及共轭 $\overline{z(t)}$ 都是 (\ref{equ:3.9})
+若方程 (\ref{equ:3.10}) 的系数 $a_i(t)$ 均为实值函数，
+$z(t)=\varphi(t)+\mathrm{i}\psi(t)$ 是 (\ref{equ:3.10}) 的复值解，则 $z(t)$ 的
+实部 $\varphi(t)$、虚部 $\psi(t)$ 以及共轭 $\overline{z(t)}$ 都是 (\ref{equ:3.10})
 的解.
 \end{thm}
 \begin{pf1}
@@ -647,12 +649,12 @@ L[z]=L\left[\varphi(t)+\mathrm{i}\psi(t)\right]
 \[
 L[\varphi(t)]=L[\psi(t)]=0,
 \]
-即 $\varphi(t)$ 与 $\psi(t)$ 都是 (\ref{equ:3.9}) 的解. 又
+即 $\varphi(t)$ 与 $\psi(t)$ 都是 (\ref{equ:3.10}) 的解. 又
 \[
 L\left[\overline{z(t)}\right]=\overline{L[z(t)]}
 =L[\varphi(t)]-\mathrm{i}L[\psi(t)]=0,
 \]
-故 $\overline{z(t)}$ 也是 (\ref{equ:3.9}) 的解.
+故 $\overline{z(t)}$ 也是 (\ref{equ:3.10}) 的解.
 \end{pf1}
 
 \subsection{常系数齐次线性方程}
@@ -661,7 +663,7 @@ L\left[\overline{z(t)}\right]=\overline{L[z(t)]}
 L[x]=\frac{d^n x}{dt^n}+a_1\frac{d^{n-1}x}{dt^{n-1}}+\cdots
 +a_{n-1}\frac{dx}{dt}+a_nx=0,
 \end{equation}
-其中 $a_1,a_2,\dots,a_n$ 为常数. 由 3.2 节的理论，求 (\ref{equ:3.15}) 的通解只
+其中 $a_1,a_2,\dots,a_n$ 为常数. 由 \ref{sec:3.2} 节的理论，求 (\ref{equ:3.15}) 的通解只
 需求出它的基本解组. 下面介绍待定指数函数法.
 
 尝试指数函数形式的解
@@ -776,7 +778,10 @@ $b_1,b_2,\dots,b_n$ 仍为常数. 方程 $L_1[y]=0$ 的特征方程为
 \[
 G(\mu)=\mu^n+b_1\mu^{n-1}+\cdots+b_{n-1}\mu+b_n=0.
 \]
-由上述变换可得 $F(\mu+\lambda_1)=G(\mu)$. 因此 $F$ 与 $G$ 的导数也有相同的平移
+由上述变换可得 $F(\mu+\lambda_1)=G(\mu)$. 这是因为记 $D=\dfrac{d}{dt}$ 时，由
+Leibniz 公式有 $D^j\left(ye^{\lambda_1t}\right)=e^{\lambda_1t}(D+\lambda_1)^jy$，
+故 $L_1[y]=F(D+\lambda_1)y$；而特征多项式就是把算子中的 $D$ 形式地换成 $\mu$，
+于是 $G(\mu)=F(\mu+\lambda_1)$. 因此 $F$ 与 $G$ 的导数也有相同的平移
 关系，即 $\lambda_1$ 是 $F$ 的 $k$ 重根当且仅当 $0$ 是 $G$ 的 $k$ 重根. 这样就把
 问题化为已讨论过的零根情形.
 
@@ -803,9 +808,10 @@ t^{k_m-1}e^{\lambda_mt}.
 \end{aligned}
 \right.
 \]
+我们猜测这n个解是线性无关的.下面给出证明。
 
 \begin{pf1}
-证明这 $n$ 个解线性无关. 假设它们线性相关，则存在不全为零的常数
+假设它们线性相关，则存在不全为零的常数
 $C_j^{(r)}$，使得
 \[
 \sum_{r=1}^m\left[C_0^{(r)}+C_1^{(r)}t+\cdots
@@ -917,8 +923,8 @@ x_2(t)=x_1(t)\int\frac{1}{x_1^2(t)}
 \end{rmk}
 
 \section{线性非齐次常系数方程的待定系数法}\label{sec:3.4}
-由 3.2 节非齐次线性方程解的结构定理及 3.3 节的结果，求非齐次常系数方程的通解，
-只需给出对应齐次方程的通解与非齐次方程的一个特解，再将二者相加. 3.2 节已经给出
+由 \ref{sec:3.2} 节非齐次线性方程解的结构定理及 \ref{sec:3.3} 节的结果，求非齐次常系数方程的通解，
+只需给出对应齐次方程的通解与非齐次方程的一个特解，再将二者相加. \ref{sec:3.2} 节已经给出
 了求特解的常数变易法，但它需要积分运算，计算往往比较繁琐. 本节针对几类特殊的
 非齐次项介绍更为简便的方法——\textbf{待定系数法}. 它的特点是不需要积分，只用
 代数运算即可求得特解.
