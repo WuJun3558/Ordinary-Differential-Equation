@@ -1,0 +1,483 @@
+\chapter{非线性微分方程组}\label{sec:nonlinear-systems}
+前章讨论了线性微分方程组的解及其性质。本章研究非线性方程组，主要讨论平面自治系统的轨线与相图、平衡点的稳定性，以及周期解和极限环。
+
+一般非线性方程组难以求出通解，因而常从方程本身判断解的性态。对平衡点附近的解，可先作线性近似，再用 Lyapunov 方法研究稳定性。
+
+\section{非线性方程研究的例子与概念}\label{sec:5.1}
+\subsection{从方程看解的趋向}
+Malthus 模型 $\dot x=rx$ 给出 $x=x_0e^{rt}$. 取 $r,K>0$，引入环境容纳量 $K$，得到 Logistic 模型
+\[
+ \dot x=rx(1-x/K),\qquad x(t)=\frac K{1+(K/x_0-1)e^{-rt}}\quad(x_0>0).
+\]
+\par\textbf{\textcolor{myblue2}{相线法}}\quad 先解 $f(x)=0$，再在各区间按 $\dot x=f(x)$ 的正负标向右、向左的箭头. 在解唯一的条件下，解不能穿过平衡点. 若单调有界且极限在定义域内，极限必为平衡点. \par
+\[
+ 0\ \xrightarrow{\quad\dot x>0\quad}\ K\ \xleftarrow{\quad\dot x<0\quad}\ +\infty .
+\]
+故 $x_0>0$ 时 $x(t)\to K$. 分离变量时除掉的 $x=0$ 和 $x=K$ 都是常数解. 
+\subsection{自治微分方程与非自治微分方程、动力系统}
+令 $x_i=y^{(i-1)}$，则 $y^{(n)}=G(t,y,\ldots,y^{(n-1)})$ 化为 $\dot x_i=x_{i+1}$ $(i<n)$，$\dot x_n=G(t,x_1,\ldots,x_n)$. 以下记
+\[
+ \dot{\bm x}=\bm F(t,\bm x),\qquad \bm x(t_0)=\bm x_0.
+\]
+若 $\bm F$ 在开区域内连续且关于 $\bm x$ 局部 Lipschitz，则过域内每一初值点有唯一局部解. $(t,\bm x(t))$ 描出积分曲线，它在相空间中的投影称为轨线. 右端不显含 $t$ 时称为自治系统，速度只由位置决定. 
+\begin{deff}系统的常数解 $\bm x=\bm x^*$ 称为系统的平衡点（奇点或驻点），满足对一切 $t$ 有 $\bm F(t,\bm x^*)=0$. 若存在常数 $T>0$，使对一切 $t\in\mathbb R$ 有 $\bm x(t+T)=\bm x(t)$，则称其为周期解. \end{deff}
+\begin{eg}求 $\dot x=1+y,\ \dot y=x^3+y$ 的平衡点. \end{eg}
+\begin{pf2}由 $1+y=0$ 得 $y=-1$，再由 $x^3-1=0$ 得唯一实平衡点 $(1,-1)$. \end{pf2}
+\begin{eg}$\dot x=-y-x(x^4+y^4),\ \dot y=x-y(x^4+y^4)$，求解的正向极限. \end{eg}
+\begin{pf2}取 $x=r\cos\theta,y=r\sin\theta$. 当 $r>0$ 时 $\dot\theta=1$，$\dot r=-r^5(\cos^4\theta+\sin^4\theta)$. 因括号内不小于 $1/2$，有 $(r^{-4})'\ge2$，故 $0<r(t)\le[r_0^{-4}+2(t-t_0)]^{-1/4}\to0$. 零初值对应常数解，故所有解均趋于原点. \end{pf2}
+\subsection{稳定、渐近稳定与吸引域}
+\begin{deff}设特解 $\bm\Phi(t)$ 在 $t\ge t_0$ 有定义，记 $d(t)=\|\bm x(t;t_0,\bm x_0)-\bm\Phi(t)\|$. 若任给 $\varepsilon>0$，存在 $\delta>0$，只要 $d(t_0)<\delta$，解便在所有 $t\ge t_0$ 存在且 $d(t)<\varepsilon$，则称该特解在 Lyapunov 意义下稳定，否则称为不稳定. \end{deff}
+\begin{deff}若该解稳定，且存在 $\delta_0>0$，使 $d(t_0)<\delta_0$ 时均有 $d(t)\to0$，则称它渐近稳定. 使解正向存在且 $d(t)\to0$ 的初值全体构成其吸引域. 若又以整个空间为吸引域，则称全局渐近稳定. \end{deff}
+\par\textbf{\textcolor{myblue2}{判不稳定}}\quad 固定某个 $\varepsilon_0>0$，对任意小的 $\delta>0$，找到 $d(t_0)<\delta$ 的初值和某个 $t_1>t_0$ 使 $d(t_1)\ge\varepsilon_0$. 只须找一条能离开的解. \par
+\par\textbf{\textcolor{myblue2}{特解化零解}}\quad 令 $\bm u=\bm x-\bm\Phi(t)$，则 $\dot{\bm u}=\bm F(t,\bm u+\bm\Phi)-\bm F(t,\bm\Phi)$. 原特解的稳定性就是新系统零解的稳定性. \par
+\begin{eg}求 $\dot x=-2x+y,\ \dot y=x-2y+10\sin t$ 的周期解并判稳定性. \end{eg}
+\begin{pf2}消去 $y$ 得 $x''+4x'+3x=10\sin t$. 设 $x_p=A\cos t+B\sin t$，比较系数得 $2A+4B=0,\ 2B-4A=10$. 于是 $x_p=-2\cos t+\sin t,\ y_p=x_p'+2x_p=-3\cos t+4\sin t$. 两解之差沿正交方向 $(1,1),(1,-1)$ 分别按 $e^{-t},e^{-3t}$ 衰减，故 $d(t)\le e^{-(t-t_0)}d(t_0)$. 周期解唯一且全局渐近稳定. \end{pf2}
+\begin{eg}全局吸引能否代替稳定？考察 $\dot x=f(x)+y,\ \dot y=-3x$，其中 $f(x)$ 在 $x>0,-1<x\le0,x\le-1$ 上依次为 $-8x,4x,-x-5$. \end{eg}
+\begin{pf2}讲义给出的分段轨线最终都趋向原点. 但取 $0<h<1$，从 $(-h,3h)$ 出发，在中段有 $(x,y)=(-he^t,3he^t)$，到 $t=\ln(1/h)$ 已到 $(-1,3)$. 初值可任意小，过程中的偏离却不能任意小. \end{pf2}
+\par\textbf{\textcolor{myblue2}{课堂补充}}\quad 在固定有限闭区间上，解随初始时刻、初值及右端的小扰动连续变化（在解附近满足存在唯一性条件，扰动一致趋零）. 若右端关于时间有 $r-1$ 阶、关于状态和参数有 $r$ 阶相应连续导数，解对时间、初始时刻、初值和参数有相应的 $r$ 阶连续可微性. 有限区间上的连续依赖不能推出无限区间上的稳定性，例如 $\dot x=x$. \par
+\begin{exam}判 $\dot x=-8x+y,\ \dot y=-3x$ 的零解. 再将系统换为 $\dot x=-y,\ \dot y=x$，结论如何？\end{exam}
+\begin{pf2}前者特征根 $-4\pm\sqrt{13}$ 均负，全局渐近稳定. 后者 $x^2+y^2$ 不变，取 $\delta=\varepsilon$ 即得稳定，但非零解不趋于零. \end{pf2}
+
+
+
+
+\begin{exam}$\dot x=y,\ \dot y=x+\sin t$ 有周期解吗？它是否稳定？\end{exam}
+\begin{pf2}代入 $x''-x=\sin t$ 得 $x_p=-\sin t/2,\ y_p=-\cos t/2$. 齐次解含 $e^t(1,1)^{\mathrm T}$，沿此方向的小扰动会放大，故该周期解不稳定. \end{pf2}
+\begin{exam}求 $\dot x=-x(1-x^2)(1+e^{-t^2}+\sin^8x)$ 的零解吸引域. \end{exam}
+\begin{pf2}在 $|x_0|<1$ 内，$|x|$ 不增，且 $(x^2)'\le-2(1-x_0^2)x^2$，故零解渐近稳定. $\pm1$ 是常数解，外部轨线远离零点，故吸引域恰为 $(-1,1)$. \end{pf2}
+
+\section{自治微分方程组解的性质}\label{sec:5.2}
+\subsection{自治系统轨线的特点}
+设 $\dot x=f(x,y),\ \dot y=g(x,y)$，右端满足解的存在唯一性条件. 记初值为 $P$、初始时刻为零的解为 $\Phi_t(P)$. 以下等式均在相应的解有定义时成立. 
+\begin{prop}
+\begin{enumerate}
+\item 若 $(x(t),y(t))$ 是解，则对任意常数 $c$，$(x(t+c),y(t+c))$ 仍是解. 积分曲线沿时间轴平移，对应同一条轨线. 
+\item 过相平面上任一点有且仅有一条最大轨线. 两条最大轨线若有公共点，则完全重合. 
+\item $\Phi_{t_1+t_2}(P)=\Phi_{t_2}(\Phi_{t_1}(P))$. 先走 $t_1$，再从到达点走 $t_2$，结果相同. 
+\item 若某时刻经过 $T>0$ 后又回到同一点，则解可周期延拓，$T$ 为周期，未必是最小正周期. 
+\item 出发于任何常点的轨线不可能在有限时间到达某奇点. 
+\item 若 $t\to+\infty$ 或 $-\infty$ 时解趋于定义域内一点，则该点必为奇点. 这里要求整个极限存在. 
+\end{enumerate}
+\end{prop}
+平面自治系统的轨线只有三种情形，即奇点、闭轨线、有限时间内自身不相交的非闭轨线. 由轨线与奇点拼成的闭曲线称为奇异闭轨线. 
+\subsection{求过给定点的轨线}
+\par\textbf{\textcolor{myblue2}{消参法}}\quad 若易求通解，先代初值，再消去 $t$. 也可在 $f\ne0$ 处解 $\mathrm dy/\mathrm dx=g/f$. 除过的因子要逐一令零代回，补上特殊轨线. 最后用原方程标方向. \par
+\begin{eg}比较 $\dot x=-x+y$ 与 $\dot x=-x+y+t$，两者均有 $\dot y=1$，在 $t_0$ 时经过 $(x_0,y_0)$. \end{eg}
+\begin{pf2}令 $s=y-y_0=t-t_0$. 第一式变为 $\mathrm dx/\mathrm ds+x=y_0+s$，第二式右端多出 $t_0+s$. 乘以 $e^s$ 积分，分别得\end{pf2}
+\[
+ x=(x_0-y_0+1)e^{-s}+y-1,\qquad
+ x=(x_0-y_0-t_0+2)e^{-s}+2y-y_0+t_0-2 .
+\]
+前者与 $t_0$ 无关，后者一般随出发时刻改变. 两图的箭头均朝上. 
+\begin{exam}过 $(1,2)$ 的解满足 $\dot y=y$. 分别令 $\dot x=x$ 和 $\dot x=x/t$，取 $t_0>0$，求两条轨线. \end{exam}
+\begin{pf2}由 $y=2e^{t-t_0}$，分别代入 $x=e^{t-t_0}$ 和 $x=t/t_0$，得 $y=2x$ 和 $y=2e^{t_0(x-1)}$，均取 $x>0$. \end{pf2}
+\subsection{描轨线与标方向}
+\begin{eg}描出单摆 $\dot x=y,\ \dot y=-k\sin x$ 的轨线，$k=g/l>0$. \end{eg}
+\begin{pf2}先令两式同时为零，得 $(n\pi,0)$. 由 $y\,\mathrm dy=-k\sin x\,\mathrm dx$ 得\end{pf2}
+\[
+ H(x,y)=\tfrac12y^2+k(1-\cos x)=h,\qquad
+ y=\pm\sqrt{2(h-k+k\cos x)} .
+\]
+在 $y>0$ 处向右，在 $y<0$ 处向左. 先画通过 $(\pm\pi,0)$ 的临界能级，再补内外轨线. 
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=.67cm,>=stealth]
+\draw[->](-4.6,0)--(4.6,0)node[right]{$x$};
+\draw[->](0,-2.9)--(0,3)node[above]{$y$};
+\foreach \s in {-1,1}{
+\draw[myblue1,thick,domain=-180:180,samples=81] plot ({\x*pi/180},{\s*2*cos(\x/2)});
+\draw[mygreen,domain=-90:90,samples=101] plot ({\x*pi/180},{\s*sqrt(2*max(0,cos(\x)))});
+\draw[myorange,domain=-245:245,samples=91] plot ({\x*pi/180},{\s*sqrt(4+2*cos(\x))});
+\foreach \h in {1.414,2,2.449}{\draw[->,thick](-.14*\s,\s*\h)--(.21*\s,\s*\h);}
+\fill (\s*pi,0) circle(1.8pt);}
+\node[below] at (-3.14,-.16){$-\pi$};\node[below] at (3.14,-.16){$\pi$};\node[below left] at (0,0){$O$};
+\end{tikzpicture}
+
+{\small $k=1$ 时的能级. 由内到外分别为 $h=1,2,3$，只画中央摆动区. }
+\end{center}
+$0<h<2k$ 为往复摆动的闭轨线. $h=2k$ 时两弧连接鞍点，到达端点需无限时间. $h>2k$ 时 $y$ 不变号，在展开的 $(x,y)$ 平面上不闭合. 
+\subsection{两种群竞争的四种情形}
+令 $u=x_1/N_1,\ v=x_2/N_2$，所有参数均为正. 群竞争模型化为
+\[
+ \dot u=r_1u(1-u-\sigma_1v),\qquad \dot v=r_2v(1-\sigma_2u-v).
+\]
+\par\textbf{\textcolor{myblue2}{画法}}\quad 先画不变坐标轴，再画 $u+\sigma_1v=1$ 和 $\sigma_2u+v=1$. 第一条线下方向右、上方向左；第二条线下方向上、上方向下. 将两个方向合成. \par
+\begin{center}
+\begin{tabular}{ccl}
+\hline
+$\sigma_1$&$\sigma_2$&正初值的去向{}\\\hline
+$<1$&$>1$&趋于 $(1,0)$，第一种群胜出{}\\
+$>1$&$<1$&趋于 $(0,1)$，第二种群胜出{}\\
+$<1$&$<1$&趋于内部交点，两种群共存{}\\
+$>1$&$>1$&内部交点为鞍点，其稳定轨线分隔两个吸引域{}\\\hline
+\end{tabular}
+\end{center}
+\begin{exam}取 $\sigma_1=\sigma_2=2$，$r_1=r_2=1$. 从 $u_0=v_0>0$ 出发，哪个种群胜出？\end{exam}
+\begin{pf2}对角线上 $\dot u=\dot v=u(1-3u)$，故两者都趋于 $1/3$. 此初值恰落在鞍点的稳定轨线上. \end{pf2}
+
+\section{平面线性系统的奇点及相图}\label{sec:5.3}
+\subsection{初等奇点的分类}
+对 $\dot{\bm x}=A\bm x$，设 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$. 按教材的符号，令
+\[
+ \boxed{p=-(a+d),\quad q=ad-bc,\quad \Delta=p^2-4q},\qquad
+ \lambda_{1,2}=\frac{-p\pm\sqrt\Delta}{2}.
+\]
+若 $q\ne0$，原点是唯一奇点，称为初等奇点. 若 $q=0$，先解 $A\bm x=0$. 秩为一时有一条奇线，零矩阵时全平面都是奇点. 
+\begin{center}
+\begin{tabular}{lll}
+\hline
+条件{}&奇点类型{}&稳定性或画法{}\\\hline
+$q<0$&鞍点{}&不稳定，负根进，正根出{}\\
+$q>0,\ \Delta>0$&结点{}&一般轨线切于绝对值小的根的方向{}\\
+$q>0,\ \Delta=0,\ A=\lambda I$&临界结点（星形结点）&每条射线都是轨线{}\\
+$q>0,\ \Delta=0,\ A\ne\lambda I$&退化结点{}&只有一个特征方向{}\\
+$\Delta<0,\ p\ne0$&焦点{}&螺旋形，另判旋向{}\\
+$q>0,\ p=0$&中心{}&稳定而非渐近稳定，轨线为椭圆{}\\\hline
+\end{tabular}
+\end{center}
+\par\textbf{\textcolor{myblue2}{结点、焦点统一判别}}\quad $p>0$ 时渐近稳定，$p<0$ 时不稳定. 注意 $p$ 是迹的相反数. \par
+\subsection{从标准型读相图}
+作实可逆变换 $\bm x=T(\xi,\eta)^{\mathrm T}$，系数矩阵变为 $T^{-1}AT$. 在标准坐标画出轨线后，要把特征方向变回原坐标. 
+\begin{enumerate}
+\item 对角型 $\dot\xi=\lambda\xi,\ \dot\eta=\mu\eta$. 消去 $t$ 得 $\eta=C|\xi|^{\mu/\lambda}$（分左右半平面），另补 $\xi=0$ 上的两条半轴. 异号根对应双曲线型轨线. 
+\item 重根非对角型 $\dot\xi=\lambda\xi,\ \dot\eta=\xi+\lambda\eta$. 由 $\xi=C_1e^{\lambda t},\ \eta=(C_1t+C_2)e^{\lambda t}$ 得 $\eta=C\xi+\xi\ln|\xi|/\lambda$，轨线在原点切于 $\eta$ 轴. 
+\item 复根型 $\dot\xi=\alpha\xi+\beta\eta,\ \dot\eta=-\beta\xi+\alpha\eta$. 得 $\dot r=\alpha r,\ \dot\theta=-\beta$. 若 $\alpha=0$，周期为 $2\pi/|\beta|$. 
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=.91,>=stealth]
+\foreach \j/\name in {0/稳定结点,1/鞍点,2/稳定焦点,3/中心}{
+\begin{scope}[shift={({4*\j},0)}]
+\draw[->,gray](-1.55,0)--(1.55,0);\draw[->,gray](0,-1.45)--(0,1.45);
+\node at (0,-1.75){\name};
+\ifcase\j
+\foreach \s in {-1,1}{\foreach \h in {-1,1}{
+\draw[myblue1,thick,->,domain=1.3:.55]plot ({\s*\x},{\h*.7*\x*\x});
+\draw[myblue1,domain=.55:0]plot ({\s*\x},{\h*.7*\x*\x});}
+\draw[->](0,\s*1.2)--(0,\s*.4);\draw[->](\s*1.2,0)--(\s*.4,0);}
+\or
+\foreach \s in {-1,1}{\foreach \h in {-1,1}{
+\draw[myblue1,thick,->,domain=1.35:.55]plot ({\s*\x},{\h*.32/\x});
+\draw[myblue1,domain=.55:.24]plot ({\s*\x},{\h*.32/\x});}
+\draw[->](0,\s*.3)--(0,\s*1.2);\draw[->](\s*1.2,0)--(\s*.3,0);}
+\or
+\foreach \a in {0,180}{\foreach \b in {0,360,720}{
+\draw[myblue1,thick,->,samples=70,domain=\b:\b+360]plot ({1.35*exp(-.0025*\x)*cos(\x+\a)},{1.35*exp(-.0025*\x)*sin(\x+\a)});}}
+\or
+\foreach \r in {.48,.87,1.26}{\draw[myblue1,thick,->](\r,0) arc (0:359:\r);}
+\fi
+\fill(0,0)circle(1.6pt);
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\subsection{在原坐标系中画相图}
+\par\textbf{\textcolor{myblue2}{第一步}}\quad 由 $q,\Delta,p$ 依次判类型与稳定性. 实根时解 $(A-\lambda I)v=0$，画直线 $\mathbb Rv$，按 $\lambda$ 的正负标箭头. \par
+\par\textbf{\textcolor{myblue2}{第二步}}\quad 若设直线为 $y=Kx$，代入 $\dot y=K\dot x$ 得 $bK^2+(a-d)K-c=0$. 此法漏掉竖直方向，须另验 $b=0$. 重根时再验 $A=\lambda I$. \par
+\par\textbf{\textcolor{myblue2}{第三步}}\quad 用 $(1,0)$ 处的速度 $(a,c)$ 和 $(0,1)$ 处的速度 $(b,d)$ 校验. 复根时 $c>0$ 逆时针，$c<0$ 顺时针. 画一般轨线时不可穿过特征直线. \par
+\begin{eg}判断 $\dot x=-2x-y,\ \dot y=4x-7y$ 的奇点类型，确定进入原点的方向. \end{eg}
+\begin{pf2}$p=9,\ q=18,\ \Delta=9$，特征根为 $-3,-6$，故为稳定结点. 第一行给出 $y=-(2+\lambda)x$，得到 $y=x$ 和 $y=4x$. 通解为\end{pf2}
+\[
+ \binom xy=C_1e^{-3t}\binom11+C_2e^{-6t}\binom14 .
+\]
+只要 $C_1\ne0$，就有 $y/x\to1$. 仅在 $C_1=0$ 时非零解沿 $y=4x$ 进入. 正 $x$ 轴上速度向左上，正 $y$ 轴上向左下. 
+\begin{eg}讨论 $\dot x=cx-3y,\ \dot y=-3x+cy$ 随参数 $c$ 变化的相图. \end{eg}
+\begin{pf2}令 $u=x+y,\ v=x-y$，相加相减得 $\dot u=(c-3)u,\ \dot v=(c+3)v$. $u$ 轴对应 $y=x$，$v$ 轴对应 $y=-x$. 分别令两根为零得到分界值. \end{pf2}
+\begin{center}
+\begin{tabular}{cll}
+\hline
+参数{}&类型{}&方向{}\\\hline
+$c<-3$&稳定结点{}&一般轨线切于 $y=-x$ 进入{}\\
+$c=-3$&奇线 $y=-x$&$v$ 不变，沿平行于 $y=x$ 的直线靠近奇线{}\\
+$-3<c<3$&鞍点{}&沿 $y=x$ 进入，沿 $y=-x$ 离开{}\\
+$c=3$&奇线 $y=x$&$u$ 不变，沿平行于 $y=-x$ 的直线远离奇线{}\\
+$c>3$&不稳定结点{}&一般轨线切于 $y=x$ 离开{}\\\hline
+\end{tabular}
+\end{center}
+\begin{exam}取上题 $c=-1,5$，写出非轴轨线的方程. 若矩阵换为 $\left(\begin{smallmatrix}-2&0\\1&-2\end{smallmatrix}\right)$，与 $-2I$ 有何区别？\end{exam}
+\begin{pf2}$c=-1$ 时 $v=C|u|^{-1/2}$，为鞍点. $c=5$ 时 $v=C|u|^4$，为不稳定结点. 后两矩阵均有二重根 $-2$，前者只有 $x=0$ 一个特征方向，为稳定退化结点. 后者为稳定星形结点. \end{pf2}
+\begin{exam}判 $\dot x=-x/10-y,\ \dot y=x-y/10$ 的旋向，并求一周后半径与原半径之比. \end{exam}
+\begin{pf2}$\dot\theta=1,\ \dot r=-r/10$，故为逆时针稳定焦点，一周耗时 $2\pi$，半径比为 $e^{-\pi/5}$. \end{pf2}
+
+\section{几乎线性系统解的稳定性}\label{sec:5.4}
+\subsection{平面几乎线性系统}
+设 $P=(x_*,y_*)$ 为 $\dot x=f(x,y),\ \dot y=g(x,y)$ 的奇点. 令 $u=x-x_*,\ v=y-y_*$，在 $P$ 处展开得
+\[
+ \binom{\dot u}{\dot v}=A\binom uv+\binom{\varphi(u,v)}{\psi(u,v)},\qquad
+ A=\left.\begin{pmatrix} f_x&f_y\\g_x&g_y\end{pmatrix}\right|_P .
+\]
+\begin{deff}若 $\varphi,\psi$ 在原点邻域一阶连续可微，且 $r=\sqrt{u^2+v^2}\to0$ 时 $\varphi/r\to0,\ \psi/r\to0$，则称此系统在原点邻域是几乎线性系统. 略去余项所得系统称为线性近似系统. \end{deff}
+\begin{thm}设 $O(0,0)$ 是几乎线性系统的初等奇点，若它是线性近似系统的鞍点、结点、焦点，则它也是原系统的鞍点、结点、焦点，并具有相同的稳定性（重根情形见下注）. \end{thm}
+\begin{rmk}按教材第 256 页的说明，结点直接照搬类型限于相异实根. 临界结点和退化结点一般只保证稳定性相同. 纯虚根时连稳定性也要另判. \end{rmk}
+\par\textbf{\textcolor{myblue2}{解题顺序}}\quad 解 $f=g=0$，保留坐标轴上的解. 先对原函数求偏导，再逐点代入. 列 $p,q,\Delta$，核对余项，最后写原系统的结论. \par
+\begin{eg}研究 $\dot x=x(2-2x-y),\ \dot y=2y(2-x-2y)$ 的全部奇点. \end{eg}
+\begin{pf2}由 $x=0$ 或 $2x+y=2$，$y=0$ 或 $x+2y=2$，两两联立得下表. 先算\end{pf2}
+\[
+ J=\begin{pmatrix}2-4x-y&-x\\-2y&4-2x-8y\end{pmatrix}.
+\]
+\begin{center}
+\begin{tabular}{ccccc}
+\hline
+奇点{}&$p$&$q$&$\Delta$&原系统的类型与稳定性{}\\\hline
+$(0,0)$&$-6$&$8$&$4$&不稳定结点{}\\
+$(0,1)$&$3$&$-4$&$25$&鞍点，不稳定{}\\
+$(1,0)$&$0$&$-4$&$16$&鞍点，不稳定{}\\
+$(2/3,2/3)$&$4$&$8/3$&$16/3$&渐近稳定结点{}\\\hline
+\end{tabular}
+\end{center}
+余项均为二次项，即 $O(r^2)=o(r)$. 例如内部点的 $J$ 两行为 $(-4/3,-2/3)$ 和 $(-4/3,-8/3)$，切勿漏掉第二个方程前的因子 $2$. 
+\begin{exam}判 $\dot x=x-y+xy,\ \dot y=3x-2y-xy$ 的原点类型及旋向. \end{exam}
+\begin{pf2}$p=q=1,\ \Delta=-3$. 在正 $x$ 轴上 $\dot y=3x>0$，故在原点附近逆时针旋入，为渐近稳定焦点. \end{pf2}
+\subsection{临界情形与高维方程组}
+\begin{eg}有阻尼单摆 $\dot x=y,\ \dot y=-k\sin x-by$，其中 $k,b>0$. 判别全部平衡点. \end{eg}
+\begin{pf2}在 $(n\pi,0)$ 处有 $p=b,\ q=k(-1)^n$. 奇数 $n$ 对应鞍点. 偶数 $n$ 时比较 $b^2$ 与 $4k$，大于时为稳定结点，小于时为稳定焦点，等于时线性系统为退化结点，原系统仍渐近稳定. \end{pf2}
+\begin{eg}线性近似都是 $\dot x=-y,\ \dot y=x$，为何原系统会有三种结论？\end{eg}
+\begin{pf2}记 $r^2=x^2+y^2$，用 $r\dot r=x\dot x+y\dot y,\ r^2\dot\theta=x\dot y-y\dot x$ 计算. \end{pf2}
+\begin{center}
+\begin{tabular}{lccl}
+\hline
+$(\dot x,\dot y)$&$\dot r$&$\dot\theta$&原点{}\\\hline
+$(-y+yr^2,x-xr^2)$&$0$&$1-r^2$&中心{}\\
+$(-y-xr,x-yr)$&$-r^2$&$1$&稳定焦点{}\\
+$(-y+xr,x+yr)$&$r^2$&$1$&不稳定焦点{}\\\hline
+\end{tabular}
+\end{center}
+\begin{thm}[(常系数线性系统)]设 $\dot{\bm x}=A\bm x$ 的系数矩阵的特征根为 $\lambda_1,\ldots,\lambda_n$. \end{thm}
+\begin{enumerate}
+\item 若所有根均具有负实部，则零解渐近稳定. 
+\item 若至少一个根具有正实部，则零解不稳定. 
+\item 若没有正实部根，但有零根或纯虚根，则当所有零实部根对应的初等因子均为一次时，零解稳定而非渐近稳定. 若其中至少有一个初等因子的次数大于一，则零解不稳定. 
+\end{enumerate}
+\par\textbf{\textcolor{myblue2}{课堂补充}}\quad 由 $\lambda I-A$ 的 Smith 标准型读取不变因子，将其分解为素因子的幂即得初等因子. 做题时可直接对每个零实部根验 $n-\operatorname{rank}(A-\lambda I)$ 是否等于代数重数. 负实部根的重数无需检查. \par
+\begin{exam}比较 $A_1=\operatorname{diag}(0,0,-1)$ 与 $A_2=\left(\begin{smallmatrix}0&1&0\\0&0&0\\0&0&-1\end{smallmatrix}\right)$ 的零解. 两者特征多项式相同，为什么结论不同？\end{exam}
+\begin{pf2}零根代数重数都是 $2$. 前者零空间维数为 $2$，稳定而非渐近稳定. 后者维数为 $1$，有 $x_1(t)=x_1(0)+tx_2(0)$，不稳定. \end{pf2}
+\par\textbf{\textcolor{myblue2}{讲义第}}\quad 10 页 $\dot x=-x+x^2,\ \dot y=-2y+2y^2$ 在原点线性化为 $\dot x=-x,\ \dot y=-2y$. 后者轨线 $y=Cx^2$，前者满足 $(y-1)/y=C[(x-1)/x]^2$（另看被除掉的解）. 原系统还有 $(1,0),(0,1),(1,1)$，故不能由原点的稳定结点推出全局吸引. \par
+\begin{exam}原系统在零点的一次项为 $(2x+y-z,x-y,x+y-z)^{\mathrm T}$，余项均为二阶及以上. 判零解的稳定性. \end{exam}
+\begin{pf2}按行写出系数矩阵，得 $P(\lambda)=\lambda^3-3\lambda-1$. $P(1)<0<P(2)$，故有正实根，原系统零解不稳定. \end{pf2}
+\subsection{Routh--Hurwitz 判据与参数范围}
+\begin{thm}对一元 $n$ 次实系数方程 $a_0\lambda^n+a_1\lambda^{n-1}+\cdots+a_n=0$，$a_0>0$，约定下标越界时 $a_j=0$. 所有根均具有负实部的充要条件是\end{thm}
+\[
+ \Delta_k=\det(a_{2i-j})_{1\le i,j\le k}>0\quad(k=1,\ldots,n).
+\]
+\par\textbf{\textcolor{myblue2}{排列方法}}\quad 第一行写 $a_1,a_0,0,\ldots$，下一行从 $a_3$ 起倒着写，以后每行起始下标加二. 取左上角顺序主子式，最后一步用 $\Delta_n=a_n\Delta_{n-1}$. \par
+\[
+ \Delta_1=a_1,\quad\Delta_2=a_1a_2-a_0a_3,\quad
+ \Delta_3=\begin{vmatrix}a_1&a_0&0\\a_3&a_2&a_1\\a_5&a_4&a_3\end{vmatrix}.
+\]
+三次首一式只需 $a_1>0,\ a_3>0,\ a_1a_2>a_3$. 四次首一式再用 $\Delta_3=a_3\Delta_2-a_1^2a_4$，检查 $\Delta_1,\Delta_2,\Delta_3,a_4$ 全正. 
+\begin{thm}设 $\dot{\bm x}=A\bm x+\bm F(\bm x)$，其中 $\bm F(0)=0$ 且 $\|\bm F(\bm x)\|/\|\bm x\|\to0$. 若 $A$ 的所有特征根均具有负实部，则零解渐近稳定. 若至少有一个具有正实部，则零解不稳定. \end{thm}
+\begin{rmk}某个 $\Delta_k\le0$ 只能否定“全部根实部为负”. 遇到等号应先分解多项式，查有无正实部根. 非线性系统只剩临界情形时看第 5.5 节. \end{rmk}
+\begin{eg}设特征多项式为 $\lambda^3+3\lambda^2+21\lambda+29$，判断线性系统的零解. \end{eg}
+\begin{pf2}$\Delta_1=3,\ \Delta_2=3\cdot21-29=34,\ \Delta_3=29\cdot34=986$，全正，故全局渐近稳定. \end{pf2}
+
+\begin{exam}求 $y'''+ay''+by'+2y=0$ 零解渐近稳定的条件. 若 $a>0,ab=2$ 呢？\end{exam}
+\begin{pf2}条件为 $a>0,ab>2$. 等号时 $(\lambda+a)(\lambda^2+b)=0$，纯虚根为单根，稳定而非渐近稳定. \end{pf2}
+
+\section{Lyapunov 第二方法}\label{sec:5.5}
+
+\subsection{定号函数与沿系统的全导数}
+设 $\dot{\bm x}=\bm f(\bm x)$，$\bm f(0)=0$，在原点邻域满足解的存在唯一性条件. 
+\begin{deff}设实函数 $V\in C^1$，$V(0)=0$. 若在 $\|\bm x\|\le H$ 内恒有 $V\ge0$（$V\le0$），称为常正（常负），也称半正定（半负定）. 若对一切非零点均有 $V>0$（$V<0$），称为正定（负定）. \end{deff}
+将系统的解代入 $V$，再对时间求导，得到沿系统的全导数
+\[
+ \boxed{\dot V=\sum_{i=1}^n V_{x_i}f_i(\bm x)}\qquad
+ \text{平面情形为 }\dot V=V_x f+V_y g .
+\]
+\par\textbf{\textcolor{myblue2}{判号顺序}}\quad 先配方，再解等号成立的条件. 若怀疑变号，沿直线或曲线趋近原点. 只检查两条坐标轴不能说明正定. \par
+\subsection{稳定性基本定理}
+\begin{thm}若可以找到一个正定函数 $V(\bm x)$，并且此函数沿着系统的全导数为常负函数或恒等于零，则系统的零解是稳定的. \end{thm}
+\begin{thm}若可以找到一个正定函数 $V(\bm x)$，并且沿着系统的全导数为负定函数，则系统的零解是渐近稳定的. \end{thm}
+\begin{thm}若能找到一个连续可微函数 $V$，$V(0)=0$，在原点的任何邻域内至少有一点 $\bm x^*$ 使 $V(\bm x^*)>0$（$<0$），且在原点某邻域内 $\dot V$ 正定（负定），则零解不稳定. \end{thm}
+\par\textbf{\textcolor{myblue2}{几何意义}}\quad $\dot V\le0$ 时，轨线不能从子水平集 $V\le c$ 内穿到外部. 若全空间上 $V$ 正定，$\dot V$ 负定，且 $\|\bm x\|\to\infty$ 时 $V\to\infty$，则可得全局渐近稳定. 仅在小邻域验证时只写局部结论. \par
+\begin{thm}函数 $V(x,y)=ax^2+bxy+cy^2$ 正定的充要条件是 $a>0,\ 4ac-b^2>0$，负定的充要条件是 $a<0,\ 4ac-b^2>0$. \end{thm}
+\begin{rmk}若写成 $ax^2+2bxy+cy^2$，判别式相应改为 $ac-b^2$. 定理 5.5--5.7 给出充分条件，某个候选函数不合适时应换函数. \end{rmk}
+\begin{exam}判别 $x^2-xy^2,\ 2y^2,\ \sin(x^2+y^2),\ 2x^2-2xy^2+y^4,\ x^2+2xy^2+y^4+z^2$ 在原点附近的定号性. \end{exam}
+\begin{pf2}第一式沿 $x=y^2/2$ 为负，沿 $y=0$ 为正，不定. 第二式常正但非正定. 第三式在 $0<x^2+y^2<\pi$ 为正，局部正定. 第四式为 $x^2+(x-y^2)^2$，正定. 第五式为 $(x+y^2)^2+z^2$，在 $x=-y^2,z=0$ 上为零，常正但非正定. \end{pf2}
+\subsection{如何构造 Lyapunov 函数}
+\par\textbf{\textcolor{myblue2}{待定系数法}}\quad 先试 $V=ax^2+by^2$，$a,b>0$. 把 $2ax\dot x+2by\dot y$ 按同类项合并. 能消的混合项令系数为零，不能消的项尝试配方. 必要时给 $V$ 加上 $xy$ 项. \par
+\begin{eg}判 $\dot x=-x^3+xy^2,\ \dot y=-2x^2y-y^3$ 的零解. \end{eg}
+\begin{pf2}试取上述 $V$，有 $\dot V=-2ax^4+(2a-4b)x^2y^2-2by^4$. 令 $a=2b$ 消去混合项，取 $a=1,b=1/2$，得 $\dot V=-2x^4-y^4$. 由定理 5.6，零解渐近稳定，且此处可得全局结论. \end{pf2}
+\begin{eg}设 $r^2=x^2+y^2$，讨论 $\dot x=-x-y-xr^2,\ \dot y=x-2y-yr^2$. \end{eg}
+\begin{pf2}设 $V=ax^2+bxy+cy^2$. 三次项对 $\dot V$ 的贡献恰为 $-2r^2V$. 一次项给出二次型，合并得\end{pf2}
+\[
+ \dot V=(b-2a)x^2+(2c-3b-2a)xy-(b+4c)y^2-2r^2V .
+\]
+令 $2c=3b+2a$，取 $(a,b,c)=(2,2,5)$. $4ac-b^2=36>0$，且 $\dot V=-2x^2-22y^2-2r^2V$ 负定. 故零解全局渐近稳定. 此题也可取 $a=c=1,b=0$. 
+\begin{eg}判 $\dot x=x(3-2x-y),\ \dot y=y(3-x-2y)$ 在正平衡点 $(1,1)$ 的稳定性. \end{eg}
+\begin{pf2}在 $x,y>0$ 上，选 $h(s)=s-1-\ln s$，因为 $h'(s)s=s-1$ 可消去方程前的因子. $h$ 在 $1$ 处取唯一最小值零. 令 $u=x-1,v=y-1$，取 $V=h(x)+h(y)$，得\end{pf2}
+\[
+ \dot V=u(-2u-v)+v(-u-2v)=-(u+v)^2-u^2-v^2 .
+\]
+故 $(1,1)$ 渐近稳定. 由于 $h$ 在 $0^+$ 和 $+\infty$ 均趋于无穷，正象限内每个初值的轨线都留在正象限的某个紧子集内，最终趋于 $(1,1)$. 
+\begin{exam}分别判下列系统零解的稳定性. \end{exam}
+\[
+ (1)\quad\dot x=-\tfrac12x^3+2xy^2,\quad\dot y=-y^3,\qquad
+ (2)\quad\dot x=x^3-2y^3,\quad\dot y=xy^2+x^2y+\tfrac12y^3 .
+\]
+\begin{pf2}(1) 取 $V=x^2+3y^2$，$\dot V=-x^4+4x^2y^2-6y^4=-(x^2-2y^2)^2-2y^4$，渐近稳定. (2) 取 $V=x^2+2y^2$ 消去 $xy^3$，$\dot V=2(x^2+y^2)^2$ 正定，原点任意邻域内均有 $V>0$ 的点，由定理 5.7 得不稳定. \end{pf2}
+\subsection{导数半负定时怎样继续}
+\par\textbf{\textcolor{myblue2}{第一步}}\quad 由 $V$ 正定、$\dot V\le0$ 写出稳定. 若要进一步判渐近稳定，解出 $E=\{\dot V=0\}$，检查从 $E$ 内出发能否始终留在 $E$ 内. \par
+\par\textbf{\textcolor{myblue2}{补充工具}}\quad 在紧的正向不变子水平集内，LaSalle 不变性原理说明轨线趋向 $E$ 中的最大不变集. 若该集只有原点，便得到吸引性. 也可转极坐标直接计算极限. \par
+\begin{eg}设 $\dot x=-y-x(x-y)^2,\ \dot y=x-y(x-y)^2$. 零解是否渐近稳定？\end{eg}
+\begin{pf2}取 $V=(x^2+y^2)/2$，则 $\dot V=-(x^2+y^2)(x-y)^2\le0$. 等号集为直线 $x=y$. 在这条直线上 $\dot x-\dot y=-2x$，非原点处立即离开. 各闭圆盘正向不变，故零解全局渐近稳定. \end{pf2}
+\par\textbf{\textcolor{myblue2}{极坐标复核}}\quad 当 $r>0$，$\dot\theta=1$，$\dot r=-r^3(1-\sin2\theta)$. 两边除以 $r^3$ 积分得\par
+\[
+ r^{-2}(t)=r_0^{-2}+2(t-t_0)+\cos(2\theta(t))-\cos(2\theta_0)\longrightarrow+\infty .
+\]
+\begin{exam}$\dot x=-x^3+2y^3,\ \dot y=-2xy^2$. 用定理 5.5 能得到什么？能否加强？\end{exam}
+\begin{pf2}取 $V=(x^2+y^2)/2$ 得 $\dot V=-x^4$，定理 5.5 只保证稳定. 在 $x=0$ 上 $\dot x=2y^3$，除原点外不能留在该线上. 再用不变性原理得全局渐近稳定. \end{pf2}
+\subsection{稳定性的比较方法}
+非自治系统若用 $V(t,\bm x)$，须计入 $V_t$. 若 $\dot V\le a(t)V$，则
+\[
+ V(t)\le V(t_0)\exp\left(\int_{t_0}^t a(s)\,\mathrm ds\right).
+\]
+\begin{eg}设 $b(t)=-6+8\sin t$，$\dot x=bx+y\sin t,\ \dot y=x\cos t+by$. 即使 $b$ 变号，仍可控制解的大小. \end{eg}
+\begin{pf2}取 $V=(x^2+y^2)/2$，则 $\dot V=b(x^2+y^2)+xy(\sin t+\cos t)\le(-8+16\sin t)V$，这里用了 $|xy|\le V$ 并放宽上界. 故\end{pf2}
+\[
+ V(t)\le V(t_0)e^{-8(t-t_0)+16(\cos t_0-\cos t)}
+ \le e^{32}e^{-8(t-t_0)}V(t_0).
+\]
+常数上界保证稳定，指数衰减保证吸引，故零解全局渐近稳定. 
+\begin{exam}$\dot x=-x-y-f(x),\ \dot y=x-y-f(y)$，其中 $f\in C^2,\ f(s)=o(s^2)$，且 $sf(s)>0$ 对 $s\ne0$ 成立. 判零解稳定性. \end{exam}
+\begin{pf2}取 $V=(x^2+y^2)/2$，则 $\dot V=-2V-xf(x)-yf(y)\le-2V$. 因此 $\|(x,y)\|\le e^{-(t-t_0)}\|(x_0,y_0)\|$，零解全局渐近稳定. \end{pf2}
+
+\subsection*{Lyapunov 函数的四种构造方法}
+
+设 $\dot{\bm x}=\bm f(\bm x)$，$\bm f(\bm 0)=\bm 0$. 构造 $V$ 时，须同时考察
+$V$ 的正定性及 $\dot V=\nabla V^{\mathrm T}\bm f$ 的定号性. 
+以下各式均取 $V$ 在所研究的平衡点处的值为零. 
+
+\noindent\textbf{一、二次型待定系数法}\par
+设 $\dot x=ax+by+\varphi,\ \dot y=cx+dy+\psi$，其中
+$r=\sqrt{x^2+y^2}$，$\varphi,\psi=o(r)$. 取
+$V=Ax^2+Bxy+Cy^2$，则
+\[
+\dot V=(2aA+cB)x^2+[2bA+(a+d)B+2cC]xy
++(bB+2dC)y^2+o(r^2).
+\]
+为使 $\dot V$ 的二次项等于 $-x^2-y^2$，可令
+\[
+2aA+cB=-1,\quad 2bA+(a+d)B+2cC=0,\quad bB+2dC=-1.
+\]
+解得系数后，若 $A>0,\ 4AC-B^2>0$，则 $V$ 正定，且在充分小的去心邻域内
+$\dot V\le-r^2/2$，故零解渐近稳定. 若系统无一次项，可直接按
+$\dot V$ 中最低次齐次项的系数确定 $A,B,C$. 
+
+\medskip
+\noindent\textbf{二、能量函数法}\par
+对 $\ddot x+f(x,\dot x)\dot x+g(x)=0$，设 $g(0)=0$. 令 $y=\dot x$，
+将原式乘以 $y$，利用 $y\dot y$ 与 $g(x)\dot x$ 均为全导数，得
+\[
+V(x,y)=\frac{y^2}{2}+\int_0^x g(s)\,\mathrm ds,\qquad
+\dot V=-f(x,y)y^2 .
+\]
+若原点附近 $xg(x)>0\ (x\ne0)$ 且 $f(x,y)>0$，则 $V$ 正定，
+$\dot V$ 半负定. 在 $y=0$ 上有 $\dot y=-g(x)$，故等号集内的最大不变集
+仅含原点. 由 LaSalle 不变性原理知零解渐近稳定. 
+
+\medskip
+\noindent\textbf{三、变梯度法}\par
+对 $\dot x=P(x,y),\ \dot y=Q(x,y)$，设 $V_x=M(x,y),\ V_y=N(x,y)$. 
+在原点的矩形邻域内，取 $M,N\in C^1$，令 $M(0,0)=N(0,0)=0$. 
+由可积条件 $M_y=N_x$ 及 $\dot V=MP+NQ$ 的定号要求确定待定系数. 
+沿折线 $(0,0)\to(x,0)\to(x,y)$ 积分，得
+\[
+V(x,y)=\int_0^x M(s,0)\,\mathrm ds+\int_0^y N(x,s)\,\mathrm ds .
+\]
+例如 $M$ 中含有 $\beta xy$ 项时，$N$ 中相应地应含有
+$\beta x^2/2$ 项. 由积分所得的 $V$ 仍须检验其正定性. 
+
+\medskip
+\noindent\textbf{四、对数型函数法}\par
+设 $\dot x_i=x_iF_i(\bm x)$，$\bm x^*$ 为正平衡点. 在 $x_i>0$ 内取
+\[
+V=\sum_{i=1}^n c_i\left(x_i-x_i^*-x_i^*\ln\frac{x_i}{x_i^*}\right),
+\qquad c_i>0 .
+\]
+由 $u-1-\ln u\ge0\ (u>0)$ 知 $V$ 关于 $\bm x^*$ 正定. 利用
+$F_i(\bm x^*)=0$，得
+\[
+\dot V=\sum_{i=1}^n c_i(x_i-x_i^*)[F_i(\bm x)-F_i(\bm x^*)].
+\]
+若 $F_i$ 为仿射函数，则上式为偏差 $x_i-x_i^*$ 的二次型，可通过消去
+交叉项或配方确定正权数 $c_i$. 若 $\dot V$ 仅半负定，还须考察等号集内的
+不变轨线，方可进一步判定吸引性.
+
+\section{二维自治微分方程组的周期解和极限环}\label{sec:5.6}
+\subsection{周期解与极限环}
+\begin{deff}相平面上一条孤立的闭轨线称为极限环. 即它有一个充分小的环形邻域，其中没有奇点，也没有其他闭轨线. 中心附近的闭轨线成族出现，均非极限环. \end{deff}
+\begin{deff}若从极限环 $\Gamma$ 的某邻域内出发的其他轨线都正向（负向）趋近于 $\Gamma$，则称 $\Gamma$ 为稳定（不稳定）极限环. 若一侧正向趋近，另一侧负向趋近，则称半稳定极限环. \end{deff}
+\begin{rmk}这里考察点到闭曲线的距离. 即使两解在同一个圆周上转动，它们也可能始终相差一个固定相位. 第 5.1 节中特解的稳定性比较的是同一时刻的两个点. \end{rmk}
+\par\textbf{\textcolor{myblue2}{极坐标法}}\quad 对 $\dot x=f,\ \dot y=g$，先单独检查原点，再对 $r>0$ 计算\par
+\[
+ \boxed{\dot r=\frac{xf+yg}{r},\qquad \dot\theta=\frac{xg-yf}{r^2}} .
+\]
+若 $\dot r=F(r)$，取其孤立正零点 $R$，检查整圆上 $\dot\theta\ne0$. 若 $\dot\theta=\omega$ 为非零常数，则 $T=2\pi/|\omega|$. 按半径从小到大检查两侧的符号. 
+\begin{center}
+\begin{tabular}{ccl}
+\hline
+$R$ 内侧{}&$R$ 外侧{}&结论{}\\\hline
+$+$&$-$&两侧趋近，稳定{}\\
+$-$&$+$&两侧离开，不稳定{}\\
+$+$&$+$&内侧趋近，外侧离开，半稳定{}\\
+$-$&$-$&内侧离开，外侧趋近，半稳定{}\\\hline
+\end{tabular}
+\end{center}
+\begin{eg}[(教材例 5.6.1)]设 $H=(x^2+y^2-1)(x^2+y^2-4)$，$\dot x=y-0.05xH,\ \dot y=-x-0.05yH$. 求极限环及稳定性. \end{eg}
+\begin{pf2}代入上式，交叉项抵消，得 $\dot r=-0.05r(r^2-1)(r^2-4),\ \dot\theta=-1$. 据此画半径相线\end{pf2}
+\[
+ 0\ \xleftarrow{\quad-\quad}\ 1\ \xrightarrow{\quad+\quad}\ 2\ \xleftarrow{\quad-\quad}\ +\infty .
+\]
+所以 $r=1$ 不稳定，$r=2$ 稳定，均顺时针，周期均为 $2\pi$. 相应解为 $(R\cos(\theta_0-t),R\sin(\theta_0-t))$，$R=1,2$. 原点为奇点. 
+\begin{exam}求 $\dot r=\sin r,\ \dot\theta=1$ 和 $\dot r=r|r-2|(r-3),\ \dot\theta=-1$ 的极限环. \end{exam}
+\begin{pf2}前者 $R=n\pi$，$n=1,2,\ldots$，因 $F'(R)=(-1)^n$，奇数稳定、偶数不稳定. 后者符号依次为 $-,-,+$，故 $R=2$ 半稳定（外侧吸引），$R=3$ 不稳定. 各周期均为 $2\pi$. \end{pf2}
+\subsection{极限环的存在性与闭轨线的排除}
+\begin{thm}[(Poincaré--Bendixson 环域定理)]设环域 $G$ 由两条简单闭曲线 $l_1,l_2$ 围成. $G$ 及其边界上没有奇点，从两条边界上各点出发的轨线都不能离开（或都不能进入）闭环域，且两条边界均非闭轨线. 则域内至少存在一个外稳定闭轨和一个内稳定闭轨（或一个外不稳定闭轨和一个内不稳定闭轨）. 若闭轨唯一，则为稳定（或不稳定）极限环. \end{thm}
+\par\textbf{\textcolor{myblue2}{构造环域}}\quad 先解 $f=g=0$. 试选 $a\le r\le b$，把奇点排除在外. 对一切角度验证内圈 $\dot r>0$、外圈 $\dot r<0$，或两者同时反向. 只验一个点不够. 存在闭轨线后还要另验孤立性才能称极限环. \par
+\begin{eg}设 $H=x^2+2y^2-1$，讨论 $\dot x=-y-xH,\ \dot y=x-yH$ 有无非恒定周期解. \end{eg}
+\begin{pf2}$\dot\theta=1$，故 $r>0$ 处无奇点. 又 $\dot r=r[1-r^2(1+\sin^2\theta)]$. 由 $1\le1+\sin^2\theta\le2$，取 $a=1/2,b=2$，内圈 $\dot r\ge1/4$，外圈 $\dot r\le-6$. 由定理 5.9，环内至少有一条闭轨线. \end{pf2}
+\begin{thm}[(Bendixson 判据)]设 $f,g$ 在单连域 $D$ 内连续可微，且 $f_x+g_y$ 在 $D$ 内不变号，并在 $D$ 的任何子域中不恒为零，则 $D$ 内不存在闭轨线. \end{thm}
+\begin{thm}[(Dulac 判据)]若在上述单连域 $D$ 内存在连续可微函数 $B(x,y)$，使得 $(Bf)_x+(Bg)_y$ 在 $D$ 内不变号，且在任何子域中不恒为零，则不存在全部位于 $D$ 内的闭轨线. \end{thm}
+\par\textbf{\textcolor{myblue2}{选取乘子}}\quad 先试 $B=1$. 若两式分别含因子 $x,y$，在开象限内可试 $1/(xy)$. 若乘子在某条直线上无定义，须先排除闭轨线穿过这条直线的可能. \par
+\begin{eg}$\dot x=-y+mxy+ny^2,\ \dot y=x(1+\alpha x)$，$mn\ne0$. \end{eg}
+\begin{pf2}在 $x=1/m$ 上 $\dot x=ny^2$，轨线只能单向穿越. 分两侧取 $B=1/(1-mx)$，得\end{pf2}
+\[
+ (Bf)_x+(Bg)_y=\frac{mny^2}{(1-mx)^2}.
+\]
+它只在 $y=0$ 上为零，在任何开子域内都不恒为零，故无闭轨线. 
+\begin{exam}$\dot x=x+y+x^3-y^2,\ \dot y=-x+2y+x^2y+y^3/3$ 有无非恒定周期解？\end{exam}
+\begin{pf2}$f_x+g_y=3+4x^2+y^2>0$. 整个平面单连，故没有. 若散度变号，只能说明本次判据无法决定. \end{pf2}
+\subsection{已知闭轨线，如何判稳定性}
+\begin{thm}设 $\Gamma$ 是系统的极限环，$(x(t),y(t))$ 为相应的周期解，周期为 $T$. 若\end{thm}
+\[
+ I=\int_0^T\left[\frac{\partial f}{\partial x}(x(t),y(t))
+      +\frac{\partial g}{\partial y}(x(t),y(t))\right]\mathrm dt
+\]
+小于零（大于零），则 $\Gamma$ 稳定（不稳定）. $I=0$ 时本判据不能决定. 
+\par\textbf{\textcolor{myblue2}{两种散度用法}}\quad 定理 5.10 要在整个单连域内判号，用来排除闭轨线. 定理 5.12 要沿已知周期解积分一周，用来判断稳定性. \par
+\begin{eg}用积分复核本节例 1 的两个极限环. \end{eg}
+\begin{pf2}令 $s=x^2+y^2,\ h(s)=-0.05(s-1)(s-4)$. 由 $f=y+xh(s),\ g=-x+yh(s)$ 得 $f_x+g_y=2h(s)+2sh'(s)$. 在两个圆上 $h=0$，故\end{pf2}
+\[
+ I(R)=2\pi[-0.1R^2(2R^2-5)],\quad I(1)=0.6\pi,\quad I(2)=-2.4\pi .
+\]
+结果与相线一致. 求导时必须先保留 $h(s)$ 的变量依赖，再代 $s=R^2$. 
+\begin{eg}$\dot r=(r-1)(a+\sin^2\theta),\ \dot\theta=1$. 求稳定与不稳定极限环的参数范围. \end{eg}
+\begin{pf2}令 $u=r-1$，则 $\mathrm du/\mathrm d\theta=(a+\sin^2\theta)u$. 一周后\end{pf2}
+\[
+ u(\theta_0+2\pi)=u(\theta_0)\exp\!\left(\int_{\theta_0}^{\theta_0+2\pi}
+ (a+\sin^2\theta)\,\mathrm d\theta\right)=e^{(2a+1)\pi}u(\theta_0).
+\]
+当 $a<-1/2$，偏差逐圈缩小，$r=1$ 为稳定极限环. 当 $a>-1/2$，偏差放大，为不稳定极限环. 当 $a=-1/2$，邻近解一周后全部返回，故 $r=1$ 不孤立，无极限环. 
+\begin{exam}$\dot r=r(r-2)^2(r^2-4r+3),\ \dot\theta=1$. 列出全部极限环，指出半稳定环的吸引侧. \end{exam}
+\begin{pf2}分解为 $r(r-2)^2(r-1)(r-3)$，四段符号为 $+,-,-,+$. 故 $1$ 稳定，$2$ 半稳定且外侧吸引，$3$ 不稳定. 重根处不能只用一阶导数判别. \end{pf2}
+\subsection{自检}
+\begin{center}
+\begin{tabular}{ll}
+\hline
+题目中的信号{}&落笔前先检查{}\\\hline
+求全部奇点、轨线{}&是否除掉了 $x,y$ 或其他可能为零的因子？\\
+判平面奇点{}&是否用了 $p=-\operatorname{tr}A$？重根是否检查特征方向？\\
+非线性系统出现纯虚根{}&是否回到原系统计算 $\dot r$ 或 $\dot V$？\\
+求参数范围{}&是否取了全部条件的交集，并单独讨论等号？\\
+由 $\dot V\le0$ 判渐近稳定{}&是否排除了等号集内的其他完整轨线？\\
+找极限环{}&是否核对了角速度、孤立性和内外两侧方向？\\\hline
+\end{tabular}
+\end{center}
+
